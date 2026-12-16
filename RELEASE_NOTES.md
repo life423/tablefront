@@ -1,3 +1,17 @@
+# Tablefront 0.7.1 preview 1 — Automatic Windows updates
+
+[**Download Tablefront for Windows (.exe)**](https://github.com/life423/tablefront/releases/download/v0.7.1-preview.1/Tablefront-Setup-v0.7.1.exe)
+
+Install this version once: open the download, choose **Install**, then **Play**. Future preview updates download in the background and install after the game closes. Offline play remains available. Earlier installers need this one-time installation to acquire the updater.
+
+Package 0.7.1 adds the launcher/updater to the unchanged 0.7.0 Unity game. It explicitly enrolls in the **preview** channel; older stable 0.2.1 installations are not silently upgraded. Update records are signed; the Windows EXE itself is not Authenticode signed.
+
+Verification: **57 passing checks** across the update client, worker, bootstrap and isolated installer lifecycle, including **192 matching payload hashes**. Native wizard layout and button input remain unverified. See [installer verification](Installer/README.md#verification) and [automatic updates](Docs/AUTOMATIC_UPDATES.md).
+
+The stable 0.2.1 GitHub release page now shows one release title. The publisher rejects body H1 headings to prevent this duplication in future releases; historical section headings remain in this archive.
+
+---
+
 # Tablefront 0.7.0 preview 2 — Easier Windows installation
 
 [**Download Tablefront for Windows (.exe)**](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.2/Tablefront-Setup-v0.7.0.exe)

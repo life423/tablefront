@@ -1,0 +1,246 @@
+{
+  "verifiedUtc": "2026-12-16T20:18:43.2881137Z",
+  "passed": true,
+  "failure": null,
+  "appVersion": "0.7.1",
+  "updateChannel": "preview",
+  "compiler": "Inno Setup 7.1.1",
+  "qaIdentity": "42EA4282-43C7-4514-AEE6-47DBB02C9663",
+  "qaBase": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663",
+  "qaInstall": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663\\Custom install Ω 安装 location",
+  "qaInstaller": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663\\Package\\Tablefront-Setup-v0.7.1.exe",
+  "qaInstallerSha256": "c53909a0f9d7610cf04046b75dc3ceac81dc261f71becb658d8e446288e7fdcc",
+  "qaScript": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\Tablefront.UpdaterQA.iss",
+  "qaScriptSha256": "fe5d64c9ef1e86b6c6d994829fb9f20f188e7174da2bc4b7fa04e8fbf8a20895",
+  "payloadFiles": 192,
+  "payloadManifestSha256": "1ce6f30421d56addc451454b57097482bf1f7e3a59e7914cb26725705eae15ad",
+  "productionInstallerSourceSha256": "f83ca1cc1b82ddcb3c7ded071716a2c445db5ba0d0bee05f2989097388dc78e9",
+  "testedUpdatePayload": [
+    {
+      "path": "StartTablefront.exe",
+      "bytes": 12288,
+      "sha256": "7044d3e3cea2e4d0d90c76aa677d261488e372495a30b04a5e858adb2b91b691"
+    },
+    {
+      "path": "TablefrontRuntime.exe",
+      "bytes": 41984,
+      "sha256": "2a7324f2df17964d9da6184186e34aba86e940d0aa747824c2635d98fc211937"
+    },
+    {
+      "path": "TablefrontUpdate.json",
+      "bytes": 39,
+      "sha256": "77a00c16f45020557b1777b683cd84f65f41df5fd9a7814079970cbaced038e4"
+    }
+  ],
+  "isolation": {
+    "allStableGuidOccurrencesReplaced": 9,
+    "newAppIdMutexNativeRegistryAndEnrollmentGuid": true,
+    "uniqueDefaultDirectoryGroupAndDesktopName": true,
+    "noProductionInstallerRun": true,
+    "noActualGameLaunchRequested": true
+  },
+  "setupRuns": [
+    {
+      "name": "fresh-auto-rejected",
+      "exitCode": 1,
+      "expectedSuccess": false,
+      "log": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\updater-installer-fresh-auto-rejected.log"
+    },
+    {
+      "name": "manual-install",
+      "exitCode": 0,
+      "expectedSuccess": true,
+      "log": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\updater-installer-manual-install.log"
+    },
+    {
+      "name": "auto-reinstall-locked-bootstrap",
+      "exitCode": 0,
+      "expectedSuccess": true,
+      "log": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\updater-installer-auto-reinstall-locked-bootstrap.log"
+    },
+    {
+      "name": "wrong-directory-auto-rejected",
+      "exitCode": 1,
+      "expectedSuccess": false,
+      "log": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\updater-installer-wrong-directory-auto-rejected.log"
+    },
+    {
+      "name": "wrong-channel-auto-rejected",
+      "exitCode": 1,
+      "expectedSuccess": false,
+      "log": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\updater-installer-wrong-channel-auto-rejected.log"
+    },
+    {
+      "name": "missing-bootstrap-auto-rejected",
+      "exitCode": 1,
+      "expectedSuccess": false,
+      "log": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\updater-installer-missing-bootstrap-auto-rejected.log"
+    },
+    {
+      "name": "unsupported-protocol-auto-rejected",
+      "exitCode": 1,
+      "expectedSuccess": false,
+      "log": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\updater-installer-unsupported-protocol-auto-rejected.log"
+    },
+    {
+      "name": "manual-repair",
+      "exitCode": 0,
+      "expectedSuccess": true,
+      "log": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\updater-installer-manual-repair.log"
+    }
+  ],
+  "checks": [
+    {
+      "name": "compiled-isolated-qa-variant",
+      "passed": true,
+      "details": {
+        "allProductionGuidOccurrencesReplaced": 9,
+        "payloadFiles": 192,
+        "payloadManifestSha256": "1ce6f30421d56addc451454b57097482bf1f7e3a59e7914cb26725705eae15ad",
+        "productionScriptSha256": "f83ca1cc1b82ddcb3c7ded071716a2c445db5ba0d0bee05f2989097388dc78e9"
+      }
+    },
+    {
+      "name": "fresh-auto-rejected",
+      "passed": true,
+      "details": {
+        "exitCode": 1,
+        "noTargetDirectory": true,
+        "noRegistrationOrEnrollment": true
+      }
+    },
+    {
+      "name": "manual-custom-unicode-install",
+      "passed": true,
+      "details": {
+        "exitCode": 0,
+        "matchingPayloadFiles": 192,
+        "registeredDirectory": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663\\Custom install Ω 安装 location",
+        "version": "0.7.1",
+        "channel": "preview",
+        "bootstrapProtocol": 1,
+        "protocolRegistryKind": "DWord",
+        "manualInstallIdCreated": true,
+        "shortcuts": [
+          {
+            "path": "C:\\Users\\aiand\\Desktop\\Tablefront Updater QA 42EA4282.lnk",
+            "target": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663\\Custom install Ω 安装 location\\StartTablefront.exe",
+            "workingDirectory": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663\\Custom install Ω 安装 location",
+            "verificationApi": "IShellLinkW"
+          },
+          {
+            "path": "C:\\Users\\aiand\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Tablefront Updater QA 42EA4282\\Tablefront.lnk",
+            "target": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663\\Custom install Ω 安装 location\\StartTablefront.exe",
+            "workingDirectory": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663\\Custom install Ω 安装 location",
+            "verificationApi": "IShellLinkW"
+          }
+        ]
+      }
+    },
+    {
+      "name": "auto-reinstall-locked-bootstrap",
+      "passed": true,
+      "details": {
+        "exitCode": 0,
+        "heldFileAccess": "Read",
+        "heldFileShare": "Read (write/delete denied)",
+        "bootstrapHashAndWriteTimeUnchanged": true,
+        "matchingPayloadFiles": 192,
+        "unrelatedFilePreserved": true,
+        "manualInstallIdPreserved": true
+      }
+    },
+    {
+      "name": "wrong-directory-auto-rejected",
+      "passed": true,
+      "details": {
+        "exitCode": 1,
+        "payloadHashesAndWriteTimesUnchanged": true,
+        "registryUnchanged": true
+      }
+    },
+    {
+      "name": "wrong-channel-auto-rejected",
+      "passed": true,
+      "details": {
+        "exitCode": 1,
+        "payloadHashesAndWriteTimesUnchanged": true,
+        "registryUnchanged": true
+      }
+    },
+    {
+      "name": "missing-bootstrap-auto-rejected",
+      "passed": true,
+      "details": {
+        "exitCode": 1,
+        "payloadHashesAndWriteTimesUnchanged": true,
+        "registryUnchanged": true
+      }
+    },
+    {
+      "name": "unsupported-protocol-auto-rejected",
+      "passed": true,
+      "details": {
+        "exitCode": 1,
+        "payloadHashesAndWriteTimesUnchanged": true,
+        "registryUnchanged": true
+      }
+    },
+    {
+      "name": "manual-repair-rotates-install-id",
+      "passed": true,
+      "details": {
+        "exitCode": 0,
+        "matchingPayloadFiles": 192,
+        "manualInstallIdRotated": true,
+        "channelAndProtocolPreserved": true,
+        "unrelatedFilePreserved": true
+      }
+    },
+    {
+      "name": "isolated-uninstall",
+      "passed": true,
+      "details": {
+        "exitCode": 0,
+        "payloadFilesRemoved": 192,
+        "uninstallRegistrationRemoved": true,
+        "enrollmentRemoved": true,
+        "shortcutsRemoved": true,
+        "unrelatedFilePreserved": true,
+        "verifiedAbsolutePath": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663\\Custom install Ω 安装 location"
+      }
+    },
+    {
+      "name": "actual-stable-user-install-preserved",
+      "passed": true,
+      "details": {
+        "version": "0.2.1",
+        "registrationAndEnrollmentUnchanged": true,
+        "desktopShortcutSha256Unchanged": true,
+        "unchangedFileCount": 192,
+        "entireInstalledFileManifestSha256": "ad3f536936cbc791ce7de464e6525faee913741e9c530739249eb4680a15c712"
+      }
+    },
+    {
+      "name": "source-snapshot-unchanged-throughout-tests",
+      "passed": true,
+      "details": {
+        "payloadManifestSha256": "1ce6f30421d56addc451454b57097482bf1f7e3a59e7914cb26725705eae15ad",
+        "productionScriptSha256": "f83ca1cc1b82ddcb3c7ded071716a2c445db5ba0d0bee05f2989097388dc78e9"
+      }
+    }
+  ],
+  "observedQaPlayerProcesses": [],
+  "uninstall": {
+    "exitCode": 0,
+    "verifiedAbsolutePath": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\42EA4282-43C7-4514-AEE6-47DBB02C9663\\Custom install Ω 安装 location",
+    "containedIn": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA",
+    "log": "C:\\Users\\aiand\\Documents\\programming\\lumen-run\\Tablefront\\Logs\\updater-installer-uninstall.log"
+  },
+  "limits": [
+    "Silent native installer lifecycle tested; visible wizard layout, Play and Close input were not exercised.",
+    "QA variant changes identity, default directory, group and desktop name; production installer AppId was never installed.",
+    "Process observation polls executable paths in the QA install directory, with a 50ms delay between snapshots; extremely short processes could escape polling. WMI process-start tracing was unavailable to this non-admin session (access denied). Other agents may launch isolated dummy processes outside this QA path.",
+    "Same-version 0.7.1 automatic reinstall was tested; real Internet update discovery and elevated/reboot/network interruption scenarios belong to separate integration tests."
+  ]
+}

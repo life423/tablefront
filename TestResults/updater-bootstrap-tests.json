@@ -1,0 +1,473 @@
+{
+  "bootstrapSha256": "7044d3e3cea2e4d0d90c76aa677d261488e372495a30b04a5e858adb2b91b691",
+  "completedUtc": "2026-12-16T20:18:26.0718513Z",
+  "failed": 0,
+  "launches": [
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 985,
+      "pid": 24652,
+      "processDurationMilliseconds": 946,
+      "stage": "initial",
+      "startCallMilliseconds": 41
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 43,
+      "pid": 36464,
+      "processDurationMilliseconds": 40,
+      "stage": "repeated-1-1",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 41,
+      "pid": 22740,
+      "processDurationMilliseconds": 39,
+      "stage": "repeated-1-2",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 31,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 42,
+      "pid": 34540,
+      "processDurationMilliseconds": 39,
+      "stage": "repeated-1-3",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 47,
+      "pid": 35924,
+      "processDurationMilliseconds": 44,
+      "stage": "repeated-1-4",
+      "startCallMilliseconds": 2
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 52,
+      "pid": 44152,
+      "processDurationMilliseconds": 49,
+      "stage": "repeated-2-1",
+      "startCallMilliseconds": 2
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 50,
+      "pid": 41724,
+      "processDurationMilliseconds": 47,
+      "stage": "repeated-2-2",
+      "startCallMilliseconds": 2
+    },
+    {
+      "cpuMilliseconds": 78,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 52,
+      "pid": 29256,
+      "processDurationMilliseconds": 48,
+      "stage": "repeated-2-3",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 50,
+      "pid": 4068,
+      "processDurationMilliseconds": 47,
+      "stage": "repeated-2-4",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 50,
+      "pid": 44004,
+      "processDurationMilliseconds": 47,
+      "stage": "repeated-3-1",
+      "startCallMilliseconds": 2
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 48,
+      "pid": 35976,
+      "processDurationMilliseconds": 45,
+      "stage": "repeated-3-2",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 46,
+      "pid": 20012,
+      "processDurationMilliseconds": 43,
+      "stage": "repeated-3-3",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 31,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 45,
+      "pid": 3800,
+      "processDurationMilliseconds": 42,
+      "stage": "repeated-3-4",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 45,
+      "pid": 2756,
+      "processDurationMilliseconds": 42,
+      "stage": "repeated-4-1",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 109,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 43,
+      "pid": 46232,
+      "processDurationMilliseconds": 40,
+      "stage": "repeated-4-2",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 78,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 45,
+      "pid": 43028,
+      "processDurationMilliseconds": 43,
+      "stage": "repeated-4-3",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 44,
+      "pid": 46120,
+      "processDurationMilliseconds": 41,
+      "stage": "repeated-4-4",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 93,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 48,
+      "pid": 39356,
+      "processDurationMilliseconds": 44,
+      "stage": "repeated-5-1",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 46,
+      "pid": 43004,
+      "processDurationMilliseconds": 44,
+      "stage": "repeated-5-2",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 45,
+      "pid": 44016,
+      "processDurationMilliseconds": 42,
+      "stage": "repeated-5-3",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 47,
+      "pid": 46316,
+      "processDurationMilliseconds": 44,
+      "stage": "repeated-5-4",
+      "startCallMilliseconds": 2
+    },
+    {
+      "cpuMilliseconds": 31,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 50,
+      "pid": 14764,
+      "processDurationMilliseconds": 47,
+      "stage": "repeated-6-1",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 48,
+      "pid": 32896,
+      "processDurationMilliseconds": 45,
+      "stage": "repeated-6-2",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 58,
+      "pid": 14868,
+      "processDurationMilliseconds": 55,
+      "stage": "repeated-6-3",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 31,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 56,
+      "pid": 33512,
+      "processDurationMilliseconds": 53,
+      "stage": "repeated-6-4",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 89,
+      "pid": 43412,
+      "processDurationMilliseconds": 85,
+      "stage": "repeated-7-1",
+      "startCallMilliseconds": 2
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 94,
+      "pid": 46884,
+      "processDurationMilliseconds": 91,
+      "stage": "repeated-7-2",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 93,
+      "pid": 17228,
+      "processDurationMilliseconds": 89,
+      "stage": "repeated-7-3",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 31,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 91,
+      "pid": 39364,
+      "processDurationMilliseconds": 85,
+      "stage": "repeated-7-4",
+      "startCallMilliseconds": 2
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 94,
+      "pid": 27964,
+      "processDurationMilliseconds": 91,
+      "stage": "repeated-8-1",
+      "startCallMilliseconds": 6
+    },
+    {
+      "cpuMilliseconds": 93,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 147,
+      "pid": 39764,
+      "processDurationMilliseconds": 144,
+      "stage": "repeated-8-2",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 145,
+      "pid": 44388,
+      "processDurationMilliseconds": 96,
+      "stage": "repeated-8-3",
+      "startCallMilliseconds": 2
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 143,
+      "pid": 45572,
+      "processDurationMilliseconds": 94,
+      "stage": "repeated-8-4",
+      "startCallMilliseconds": 2
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 41,
+      "pid": 44948,
+      "processDurationMilliseconds": 38,
+      "stage": "repeated-9-1",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 41,
+      "pid": 33308,
+      "processDurationMilliseconds": 39,
+      "stage": "repeated-9-2",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 42,
+      "pid": 7012,
+      "processDurationMilliseconds": 39,
+      "stage": "repeated-9-3",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 31,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 40,
+      "pid": 22464,
+      "processDurationMilliseconds": 38,
+      "stage": "repeated-9-4",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 42,
+      "pid": 35148,
+      "processDurationMilliseconds": 39,
+      "stage": "repeated-10-1",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 44,
+      "pid": 33364,
+      "processDurationMilliseconds": 42,
+      "stage": "repeated-10-2",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 43,
+      "pid": 8648,
+      "processDurationMilliseconds": 37,
+      "stage": "repeated-10-3",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 62,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 44,
+      "pid": 46040,
+      "processDurationMilliseconds": 41,
+      "stage": "repeated-10-4",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 46,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 228,
+      "pid": 43488,
+      "processDurationMilliseconds": 225,
+      "stage": "held-apply-pointer-gap",
+      "startCallMilliseconds": 1
+    },
+    {
+      "cpuMilliseconds": 78,
+      "exitCode": 0,
+      "exitedWithin15Seconds": true,
+      "observedAfterMilliseconds": 304,
+      "pid": 43996,
+      "processDurationMilliseconds": 302,
+      "stage": "held-apply-lock",
+      "startCallMilliseconds": 2
+    }
+  ],
+  "oldInstrumentedRuntimeSha256": "04591711ef07a86e658ef6baf7ebf76736aadd88289672d0c193a6cc69aa4112",
+  "passed": 7,
+  "runtimeSha256": "2a7324f2df17964d9da6184186e34aba86e940d0aa747824c2635d98fc211937",
+  "suite": "Tablefront isolated bootstrap and cached runtime handoff",
+  "tests": [
+    {
+      "name": "first bootstrap caches exact runtime and starts inert game from Unicode path",
+      "passed": true
+    },
+    {
+      "name": "game receives explicit AppUserModelID title and startup flags",
+      "passed": true
+    },
+    {
+      "name": "repeated double clicks keep a single existing game",
+      "passed": true
+    },
+    {
+      "name": "portable launch leaves no automatic update worker or pending installation",
+      "passed": true
+    },
+    {
+      "name": "bootstrap tolerates a 200ms missing pointer while apply remains locked",
+      "passed": true
+    },
+    {
+      "name": "cached old runtime waits under apply lock and hands off to replaced runtime",
+      "passed": true
+    },
+    {
+      "name": "QA game processes installation and cache are fully removed",
+      "passed": true
+    }
+  ],
+  "diagnosticBootstrap": false,
+  "productionBootstrapSha256": "7044d3e3cea2e4d0d90c76aa677d261488e372495a30b04a5e858adb2b91b691"
+}

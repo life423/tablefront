@@ -1,0 +1,46 @@
+# Automatic Windows updates
+
+Install the [0.7.1 Windows preview](https://github.com/life423/tablefront/releases/download/v0.7.1-preview.1/Tablefront-Setup-v0.7.1.exe) once to enable updates. Older installers cannot acquire the updater by themselves.
+
+Opening the desktop or Start menu shortcut starts the game immediately. An enrolled installation checks its channel's signed feed in the background, downloads a newer installer, and installs it after the game closes. Opening Tablefront during installation waits for it to finish and then starts the current version. No match is force-closed and setup does not restart Windows or reopen the game after an unattended update. Offline or failed download checks leave the existing game playable and retry on the next launch.
+
+Stable and preview channels are separate. The current 0.7.1 installer enrolls in **preview**; the older stable 0.2.1 release is not silently upgraded into experimental gameplay. The 0.7.1 package adds the updater to the unchanged 0.7.0 game payload. Automatic updating requires the registered per-user installation; a portable source/build copy does not modify the installed game.
+
+## Trust and recovery
+
+The runtime pins the repository's RSA public key. The signed record binds the app, Windows x64 platform, channel, numeric release version, exact GitHub asset URL, byte length and SHA-256. Feed and payload limits, HTTPS-only GitHub redirects, deadlines, unique staging files and a second hash check precede execution. An unsigned or altered record/download cannot authorize setup. This is update authentication; the Windows EXE itself is not Authenticode signed.
+
+The updater and game launcher share a global, per-user, per-install mutex, including across Windows sessions. Updates wait for the matching game process to exit and hold the mutex through setup completion. The changing launcher/runtime executes from a content-addressed user cache. The small `StartTablefront.exe` protocol-1 bootstrap stays in place during automatic installation, avoiding a file lock if someone double-clicks while setup runs. Waiting cached runtimes hand off to the newly installed runtime before starting the game. A future change to that frozen bootstrap protocol requires an explicitly installed bootstrap migration.
+
+A signed pending record, verified installer and local setup log remain until installation succeeds and the expected installed version is confirmed. The next launch repairs an interrupted update from those retained files, including when the installed runtime is missing. A successful manual installation supersedes the old recovery record; a newer version or explicit channel switch cannot be replaced by an obsolete pending update. This recovery has fixture and installer lifecycle coverage; it is not a claim of atomic rollback during power loss or disk failure.
+
+Updater state lives in `%LOCALAPPDATA%\Tablefront\Updates\<install-path hash>`. The latest repair installer is retained, older downloaded installers are removed after success, and small cached runtimes may remain. Settings/progress in Unity's LocalLow directory are not deleted. Uninstalling removes installed files, shortcuts and channel enrollment; dormant cache files are retained.
+
+## Publishing a game update
+
+Every changed installer needs a larger numeric version, including installer-only revisions. Increment `0.7.1` to `0.7.2` (or use a fourth numeric component); changing only a GitHub `preview.N` tag does not advance the updater version. The installer metadata and signed feed use this package version independently of Unity's internal game version.
+
+Keep the durable signing key outside Git. This computer stores it at `%LOCALAPPDATA%\Codex\Signing\Tablefront-Updates\private-key.xml`; only the public key is checked in at `Tools/Updates/PublicKey.xml`. Back up the private key securely before changing computers. Losing it requires a manual trust-key migration; do not generate a different key for a normal release.
+
+1. Build the Windows Unity player after gameplay changes. For packaging-only changes, use the verified existing player.
+2. Run `Tools/BuildLauncher.ps1 -BuildDirectory <player folder>`.
+3. Run `Installer/BuildInstaller.ps1 -BuildDirectory <player folder> -OutputDirectory <release folder> -Version 0.7.2 -Channel preview`. Pass `-CompilerPath` if needed. This writes matching installed-version metadata and packages the complete player.
+4. Run the appropriate tests below and verify the installer. Commit and push the reviewed source on `main`.
+5. Run the publisher, which uploads the installer/checksum, verifies GitHub's artifact digest, signs the channel feed, and commits/pushes that feed only after the release exists:
+
+```powershell
+.\Tools\PublishWindowsUpdate.ps1 `
+  -InstallerPath 'C:\Releases\Tablefront-Setup-v0.7.2.exe' `
+  -Version 0.7.2 -Channel preview -ReleaseTag v0.7.2-preview.1 `
+  -NotesFile 'C:\Releases\notes.md'
+```
+
+Use `stable` only for an intentionally approved stable release. Neither the signing key nor GitHub credentials ship to players. GitHub release notes should start with useful download information; GitHub already supplies the release title, so do not repeat it as a body H1.
+
+## Verification
+
+Run `Tools/Updates/TestUpdateClient.ps1` and `TestUpdaterIntegration.ps1` for background verification. The tests use isolated fixture games, test keys and registration; they do not play or update the user's installed game. Installer lifecycle QA additionally verifies the full payload and automatic-install guards with an isolated AppId. Evidence is recorded in `TestResults/updater-*.json`.
+
+`TestBootstrap.ps1` opens native waiting dialogs and now refuses to run without `-AllowVisibleWindows`. Use an isolated test desktop, or run it only when the user explicitly requests visible testing. Do not run popup stress loops on the user's active desktop. During the December 16 stress checks, the user reported these repeated test dialogs; all test processes were stopped and the absence of remaining updater windows was verified. They came from temporary test copies, not the user's unchanged 0.2.1 installation.
+
+Native screen/input review remains limited by the desktop-control helper startup error 267. The updater waiting window and installer buttons have not been visually inspected in this session. Real launch/cache handoff and unattended installer behavior are verified separately by the recorded executable/fixture checks.

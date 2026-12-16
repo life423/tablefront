@@ -6,7 +6,10 @@
   #error OutputDirectory must be supplied.
 #endif
 #ifndef AppVersion
-  #define AppVersion "0.7.0"
+  #define AppVersion "0.7.1"
+#endif
+#ifndef UpdateChannel
+  #define UpdateChannel "preview"
 #endif
 
 [Setup]
@@ -42,7 +45,8 @@ SolidCompression=yes
 CloseApplications=no
 RestartApplications=no
 UninstallDisplayName=Tablefront
-VersionInfoVersion={#AppVersion}.0
+VersionInfoVersion={#AppVersion}
+SetupMutex=TablefrontSetup-6EBC15BC-6E51-4390-B9A5-8A20F5A904BA
 
 [Messages]
 WizardReady=Install Tablefront
@@ -58,7 +62,10 @@ Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "S
 Name: "startmenuicon"; Description: "Create a &Start menu shortcut"; GroupDescription: "Shortcuts:"
 
 [Files]
-Source: "{#BuildDirectory}\StartTablefront.exe"; DestDir: "{app}"; Flags: ignoreversion
+; The small protocol-1 bootstrap is immutable during automatic updates so a
+; double-click during installation cannot lock a file that Setup must replace.
+Source: "{#BuildDirectory}\StartTablefront.exe"; DestDir: "{app}"; Flags: ignoreversion; Check: ShouldInstallBootstrap
+Source: "{#BuildDirectory}\TablefrontRuntime.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BuildDirectory}\Tablefront.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BuildDirectory}\UnityPlayer.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#BuildDirectory}\UnityCrashHandler64.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -67,6 +74,13 @@ Source: "{#BuildDirectory}\dstoragecore.dll"; DestDir: "{app}"; Flags: ignorever
 Source: "{#BuildDirectory}\D3D12\*"; DestDir: "{app}\D3D12"; Excludes: "*.pdb,*.mdb"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#BuildDirectory}\MonoBleedingEdge\*"; DestDir: "{app}\MonoBleedingEdge"; Excludes: "*.pdb,*.mdb"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#BuildDirectory}\Tablefront_Data\*"; DestDir: "{app}\Tablefront_Data"; Excludes: "*.pdb,*.mdb"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Metadata is last; a retained signed apply marker additionally guards repairs.
+Source: "{#BuildDirectory}\TablefrontUpdate.json"; DestDir: "{app}"; Flags: ignoreversion
+
+[Registry]
+Root: HKCU; Subkey: "Software\LumenWorkshop\Tablefront\{{6EBC15BC-6E51-4390-B9A5-8A20F5A904BA}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\LumenWorkshop\Tablefront\{{6EBC15BC-6E51-4390-B9A5-8A20F5A904BA}"; ValueType: string; ValueName: "UpdateChannel"; ValueData: "{#UpdateChannel}"; Flags: uninsdeletevalue uninsdeletekeyifempty
+Root: HKCU; Subkey: "Software\LumenWorkshop\Tablefront\{{6EBC15BC-6E51-4390-B9A5-8A20F5A904BA}"; ValueType: dword; ValueName: "BootstrapProtocol"; ValueData: "1"; Flags: uninsdeletevalue uninsdeletekeyifempty
 
 [Icons]
 ; Always use the startup-fix launcher, including the finish-page launch below.
@@ -77,6 +91,46 @@ Name: "{group}\Tablefront"; Filename: "{app}\StartTablefront.exe"; WorkingDir: "
 var
   CloseButton: TNewButton;
   CloseWithoutPlay: Boolean;
+
+function IsAutomaticUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:AUTOUPDATE|0}') = '1';
+end;
+
+function ShouldInstallBootstrap: Boolean;
+begin
+  Result := not IsAutomaticUpdate;
+end;
+
+function InitializeSetup: Boolean;
+var
+  Protocol: Cardinal;
+  ExistingDirectory: String;
+  ExistingChannel: String;
+begin
+  Result := True;
+  if IsAutomaticUpdate then
+  begin
+    Protocol := 0;
+    ExistingDirectory := '';
+    ExistingChannel := '';
+    Result := RegQueryDWordValue(HKCU,
+      'Software\LumenWorkshop\Tablefront\{6EBC15BC-6E51-4390-B9A5-8A20F5A904BA}',
+      'BootstrapProtocol', Protocol) and (Protocol = 1);
+    Result := RegQueryStringValue(HKCU,
+      'Software\Microsoft\Windows\CurrentVersion\Uninstall\{6EBC15BC-6E51-4390-B9A5-8A20F5A904BA}_is1',
+      'Inno Setup: App Path', ExistingDirectory) and Result;
+    Result := RegQueryStringValue(HKCU,
+      'Software\LumenWorkshop\Tablefront\{6EBC15BC-6E51-4390-B9A5-8A20F5A904BA}',
+      'UpdateChannel', ExistingChannel) and Result;
+    Result := Result and (ExistingChannel = '{#UpdateChannel}') and
+      (CompareText(RemoveBackslash(ExistingDirectory),
+        RemoveBackslash(ExpandConstant('{param:DIR|}'))) = 0) and
+      FileExists(AddBackslash(ExistingDirectory) + 'StartTablefront.exe');
+  end;
+  if not Result then
+    Log('Automatic update requires an existing protocol-1 installation.');
+end;
 
 procedure CloseSetup(Sender: TObject);
 begin
@@ -102,6 +156,14 @@ function ShouldSkipPage(PageID: Integer): Boolean;
 begin
   { Shortcuts are automatic; /MERGETASKS can still suppress them during QA. }
   Result := PageID = wpSelectTasks;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if (CurStep = ssPostInstall) and not IsAutomaticUpdate then
+    RegWriteStringValue(HKCU,
+      'Software\LumenWorkshop\Tablefront\{6EBC15BC-6E51-4390-B9A5-8A20F5A904BA}',
+      'ManualInstallId', ExtractFileName(ExpandConstant('{tmp}')));
 end;
 
 procedure CurPageChanged(CurPageID: Integer);
