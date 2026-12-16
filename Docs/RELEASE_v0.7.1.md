@@ -28,6 +28,8 @@ Installer QA verifies all **192 shipped files** by SHA-256, native Unicode shell
 
 The setup EXE compiles without warnings using Inno Setup 7.1.1; launcher/runtime use the Windows .NET Framework compiler. No Unity rebuild or training ran. The 688 gameplay checks belong to the earlier 0.7.0 release and were not rerun for this packaging feature.
 
+After publication, the actual .NET Framework update client fetched the public signed preview feed, verified it using the key embedded in the packaged runtime, downloaded the public installer through GitHub's redirects, and checked its full byte length and SHA-256. The same installed version offered no update. This background check did not execute the installer or open desktop windows. [Live feed evidence](../TestResults/updater-live-feed.json).
+
 ## Limits and publishing
 
 The desktop-control helper cannot start (`os error 267`). The visible installer and waiting dialog were not visually/input inspected; fixture tests exercised their surrounding launch/coordination behavior. The user reported repeated visible test dialogs during stress testing. Tests were stopped, no updater windows remained, and the bootstrap suite now requires an explicit visible-testing flag for an isolated or user-requested session. Installer process observation used path-scoped polling after WMI trace access was denied. Repair tests cover failed/interrupted application with retained signed state, not arbitrary power loss, disk failure or atomic rollback.
