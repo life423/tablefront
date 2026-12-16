@@ -1,14 +1,14 @@
 # Tablefront
 
-## [Download the Windows app (.exe)](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.1/Tablefront-Setup-v0.7.0.exe)
+## [Download the Windows app (.exe)](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.2/Tablefront-Setup-v0.7.0.exe)
 
-Run **Tablefront-Setup-v0.7.0.exe**, choose **Install**, then open **Tablefront** from your desktop or Start menu. This is the current **0.7.0 experimental playtest**; Unity is not required.
+Run **Tablefront-Setup-v0.7.0.exe**, choose **Install**, then **Play**. You can also open **Tablefront** from your desktop or Start menu. This is the current **0.7.0 experimental playtest**; Unity is not required.
 
 GitHub's **Code → Download ZIP** and **Source code (zip)** options download project files. To play, use the Windows installer above.
 
 A Windows tabletop RTS made in Unity. Command a miniature army in three-way skirmishes, or try Bridge Gambit against one opposing commander on a battlefield you can reshape.
 
-The **0.7.0 playtest** adds **order planning and positional combat** to Bridge Gambit: preview real routes and formations, queue waypoints with Shift, use cover from its protected side, and rotate the crossing to approach a flank. Holding ROTARY restores bridge commands for either army. [Download the Windows installer](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.1/Tablefront-Setup-v0.7.0.exe) or read the [mission notes](Docs/RELEASE_v0.7.0.md). The four normal battlefields, five-unit skirmish roster, six-step tutorial and ten control groups remain included. Stable 0.2.1 remains available while these experiments receive human playtesting.
+The **0.7.0 playtest** adds **order planning and positional combat** to Bridge Gambit: preview real routes and formations, queue waypoints with Shift, use cover from its protected side, and rotate the crossing to approach a flank. Holding ROTARY restores bridge commands for either army. [Download the Windows installer](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.2/Tablefront-Setup-v0.7.0.exe) or read the [mission notes](Docs/RELEASE_v0.7.0.md). The four normal battlefields, five-unit skirmish roster, six-step tutorial and ten control groups remain included. Stable 0.2.1 remains available while these experiments receive human playtesting.
 
 **Windows PC comes first; tablet comes later.** The product plan is a paid Windows v1 with a free demo; pricing is undecided. The current preview is free to download. A tablet port, storefront and payment flow have not been implemented. See [product direction](Docs/PRODUCT_DIRECTION.md).
 
@@ -16,12 +16,12 @@ The **0.7.0 playtest** adds **order planning and positional combat** to Bridge G
 
 ## Play
 
-1. [Download the 0.7.0 Windows playtest](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.1/Tablefront-Setup-v0.7.0.exe).
+1. [Download the 0.7.0 Windows playtest](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.2/Tablefront-Setup-v0.7.0.exe).
 2. Double-click **Tablefront-Setup-v0.7.0.exe** and choose **Install**.
-3. Open **Tablefront** from the desktop icon or Start menu.
+3. Choose **Play** when installation finishes, or **Close** and open **Tablefront** later from the desktop icon or Start menu.
 4. Choose the gold **Bridge Gambit · Try mission** action for the movable-bridge experiment. **Tutorial** teaches the basic controls. For a normal match, choose a battlefield using **Previous / Next**, then **Play vs AI**. **Watch AI battle** runs three neural commanders. After a normal match, **Next battlefield** starts a fresh battle on the next map.
 
-The installer includes all the game files and creates desktop and Start menu shortcuts by default. It installs for your Windows account without an administrator prompt. You can remove it through **Settings → Apps → Installed apps → Tablefront → Uninstall**.
+The installer includes all the game files and creates desktop and Start menu shortcuts automatically. It installs for your Windows account without an administrator prompt. The December 16 installer refresh simplifies setup; the 0.7.0 game is unchanged. You can remove it through **Settings → Apps → Installed apps → Tablefront → Uninstall**.
 
 Unity, the .NET SDK, an account, and an internet connection are not required to play. The small launcher uses the .NET Framework included with Windows. Installer build instructions are in [Installer/README.md](Installer/README.md).
 

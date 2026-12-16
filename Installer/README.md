@@ -1,8 +1,10 @@
 # Windows installer
 
-The current experimental playtest uses [**Tablefront-Setup-v0.7.0.exe**](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.1/Tablefront-Setup-v0.7.0.exe), a single Windows installer. It includes Bridge Gambit, order planning, positional combat, the four skirmish maps and the six-task tutorial. See the [0.7.0 release record](../Docs/RELEASE_v0.7.0.md). It installs the complete x64 Unity player to `%LOCALAPPDATA%\Programs\Tablefront`, with desktop and Start menu shortcuts selected by default and an entry in Windows Installed apps. It needs no administrator access and never installs Unity or the .NET SDK.
+The current experimental playtest uses [**Tablefront-Setup-v0.7.0.exe**](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.2/Tablefront-Setup-v0.7.0.exe), a single Windows installer. It includes Bridge Gambit, order planning, positional combat, the four skirmish maps and the six-task tutorial. See the [0.7.0 release record](../Docs/RELEASE_v0.7.0.md). It installs the complete x64 Unity player to `%LOCALAPPDATA%\Programs\Tablefront`, preserving an existing custom install directory on upgrade, and creates an entry in Windows Installed apps. It needs no administrator access and never installs Unity or the .NET SDK.
 
-Both shortcuts, and the optional **Play Tablefront** action on the finish page, launch **StartTablefront.exe**. Do not retarget them to `Tablefront.exe`: the launcher supplies the explicit Windows application identity required by the [startup fix](../Docs/STARTUP_FIX.md).
+Choose **Install** on the single **Install Tablefront** confirmation page, then **Play** when setup finishes. **Close** leaves the game installed for later. Desktop and Start menu shortcuts are created automatically; either can open the game later. The December 16 refresh is installer-only; the 0.7.0 game payload is unchanged.
+
+Both shortcuts and the finish-page **Play** button launch **StartTablefront.exe**. Do not retarget them to `Tablefront.exe`: the launcher supplies the explicit Windows application identity required by the [startup fix](../Docs/STARTUP_FIX.md). Play starts the launcher directly during interactive setup; silent setup never launches the game. No auto-updater or code signing was added.
 
 Uninstall removes installed files and installer-created shortcuts. It does not delete settings in Unity's LocalLow directory. Quit an installed running copy before reinstalling or upgrading; Setup does not force-close the game. A separately running portable copy can still trigger Unity's single-instance warning.
 
@@ -18,6 +20,10 @@ Use [Inno Setup 7](https://jrsoftware.org/inno-setup/downloads) or a compatible 
 The compiler is a developer tool only. Players need only the resulting setup EXE. The script requires every runtime folder and excludes Unity's backup directory, build provenance and debug symbols. `AppId` in `Tablefront.iss` must stay stable for future upgrades. Increase the version and rebuild the installer when the game changes. The default version is **0.7.0**, and the launcher startup fix is preserved.
 
 ## Verification
+
+The December 16 [lifecycle verification](../TestResults/simplified-installer-verification.json) used an isolated variant changing only AppId, default directory, default Start menu group and desktop shortcut name. Clean install and same-version reinstall each matched all **190 payload hashes**. QA shortcut suppression worked; reinstall restored both default shortcuts, retained the custom directory and gave both shortcuts the correct launcher target and working directory. Silent installs never launched the game. Uninstall removed the QA payload, registration and shortcuts while preserving an unrelated file. The user's existing 0.2.1 installation, game payload and desktop shortcut were preserved.
+
+The release binary was not installed by these checks, and **Play** was not clicked. Native visual/input verification remains unavailable because the Computer Use helper failed with invalid working-directory error 267. Remaining checks are the Ready and Play/Close pages at 100%, 150% and 200% display scaling, keyboard navigation and both finish actions. The records below cover the original 0.7.0 package and older versions.
 
 The [0.6.0 to 0.7.0 upgrade](../TestResults/maneuver-installer-verification.json) passed with all 190 payload hashes matching, correct per-user registration and launcher-based desktop/Start menu shortcuts. The [installed player initialized on the RTX 5070](../TestResults/maneuver-native-startup.json); native screen/input verification was unavailable. The historical records below describe their own versions.
 
@@ -53,6 +59,8 @@ Verified on November 22, 2026 using Inno Setup 7.1.1 x64:
 - The existing desktop shortcut was unchanged throughout QA. The desktop task was disabled during isolated testing to preserve it; its target shares the same launcher declaration as the verified Start menu shortcut.
 
 See [the machine-readable result](../TestResults/installer-verification.json) for installer hash and size. This verifies packaging and lifecycle, not a new gameplay test. The native wizard's visual layout and desktop-icon creation were not interactively verified. A Computer Use preview attempt did not expose a targetable wizard window; automated install/reinstall/uninstall completed successfully. The setup EXE is not code signed.
+
+The shortcut task page is hidden and both tasks default to selected. `UsePreviousTasks=no` prevents a prior task choice from silently removing shortcuts on a later ordinary install; the task IDs remain available for QA overrides.
 
 For isolated silent testing, assert there is no existing installation registration for the stable AppId before running Setup. A different `/DIR` alone does not isolate the uninstall registry. `/MERGETASKS="!desktopicon,!startmenuicon"` disables both shortcut tasks; `/NOICONS` alone does not disable the desktop task. Always pass `/NORESTART` and do not enable the finish-page launch during automated QA. Check the exact QA uninstall path before running its uninstaller.
 

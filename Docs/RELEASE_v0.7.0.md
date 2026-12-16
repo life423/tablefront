@@ -1,12 +1,12 @@
 # Tablefront 0.7.0 — Plan the route, change the fight
 
-[Windows playtest installer](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.1/Tablefront-Setup-v0.7.0.exe)
+[Windows playtest installer](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.2/Tablefront-Setup-v0.7.0.exe)
 
 This iteration develops the user's approved priorities 1–3: dependable army planning, meaningful positioning, and a bridge that creates tactical opportunities. Its working identity is **change the battlefield to change the fight**. That is a testable direction, not proof of commercial distinctiveness, balanced difficulty or human fun.
 
 ## Try it
 
-Open Tablefront using the desktop shortcut and choose **Bridge Gambit · Try mission**. Select blue troops, then hover ground to see their routes and formation destinations. Click to move, or click an enemy to attack. **Shift-click** adds the next order; release Shift to replace the plan. **Stop** clears it. The visible **Move** action can target ground occupied by a friendly unit; Escape cancels the pending action. Existing StarCraft-style numbered groups remain: Ctrl+number saves, Shift+number adds, number recalls, double-tap focuses.
+Run the installer, choose **Install**, then **Play**. You can also open Tablefront later using its desktop or Start menu shortcut. Choose **Bridge Gambit · Try mission**. Select blue troops, then hover ground to see their routes and formation destinations. Click to move, or click an enemy to attack. **Shift-click** adds the next order; release Shift to replace the plan. **Stop** clears it. The visible **Move** action can target ground occupied by a friendly unit; Escape cancels the pending action. Existing StarCraft-style numbered groups remain: Ctrl+number saves, Shift+number adds, number recalls, double-tap focuses.
 
 Each troop can hold one active command and 12 pending orders. The group count reports the longest selected queue rather than counting one click six times. Preview and movement use the same footprint-safe geometry. Gold shows the proposed route; blue shows accepted selected-unit routes. A changing crossing shows an orange waiting route ending on the safe bank. Water and wall destinations are rejected visibly; the wall cross sits above the wall rather than disappearing inside it.
 
@@ -72,7 +72,15 @@ The bunker roofs remain visually heavy and partly hide the low Depot plinth from
 
 Skills used: Unity CLI/Pipeline, uGUI and Craft Game Floors (`playable-loop.md`, `game-feel.md`, `visual-scorecard.md`). Version-matched Unity 6000.6 references read: [LineRenderer.SetPositions](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/linerenderer/setpositions), [Camera.ScreenPointToRay](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/camera/screenpointtoray) and [Application.runInBackground](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/application/runinbackground).
 
-## Windows package and startup
+## December 16 installer refresh
+
+**v0.7.0-preview.2** refreshes the installer while retaining the complete, unchanged 0.7.0 game payload and filename **Tablefront-Setup-v0.7.0.exe**. Setup now has one pre-installation page, **Install Tablefront**, with an **Install** action. It chooses the per-user location automatically and preserves an existing custom directory on upgrade. The hidden shortcut tasks are both selected by default, with previous task selections reset; `/MERGETASKS` remains available for isolated QA. The finish page offers primary **Play** and secondary **Close** actions. Play directly starts the startup-fix launcher during interactive setup; silent setup never launches it. No auto-updater or code signing was added.
+
+The final installer is **29,782,017 bytes**, SHA256 `7273df4ccf8317ee6dc534423697b7d8d776e4fa96deca71470b2b672114ef8c`. The [fresh lifecycle record](../TestResults/simplified-installer-verification.json) tests an isolated variant changing only AppId, default directory, default Start menu group and desktop shortcut name. Clean install and same-version reinstall each matched all **190 payload hashes**. Shortcut suppression, both shortcuts' restoration by default, custom-directory retention, launcher targets/working directories and silent installation without game launch passed. Uninstall removed the QA payload, registration and shortcuts while preserving an unrelated file. The user's existing 0.2.1 installation, game payload and desktop shortcut were preserved.
+
+These checks did not install the release binary or click **Play**. The Computer Use helper failed with invalid working-directory error 267, so native visual/input verification remains outstanding: inspect Ready and Play/Close at 100%, 150% and 200% display scaling, test keyboard navigation and exercise both finish actions when the helper is restored. The gameplay and performance records elsewhere in this document retain their original scope.
+
+## Original 0.7.0 Windows package and startup
 
 The [Windows x64 build](../TestResults/maneuver-build-report.json) succeeded in **26.123 seconds**, reporting **108,023,892 build bytes**, zero errors and zero warnings. The **29,780,922-byte installer** upgraded the existing per-user installation from 0.6.0 to 0.7.0 with exit code zero. All **190 payload files** match the built files by SHA256. Desktop and Start menu shortcuts target the startup-fix launcher with the install directory as their working directory. [Installer evidence](../TestResults/maneuver-installer-verification.json).
 

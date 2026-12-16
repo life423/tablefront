@@ -1,3 +1,13 @@
+# Tablefront 0.7.0 preview 2 — Easier Windows installation
+
+[**Download Tablefront for Windows (.exe)**](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.2/Tablefront-Setup-v0.7.0.exe)
+
+Open the download, choose **Install**, then **Play**. Setup chooses the folder and creates desktop and Start menu shortcuts automatically. **Close** finishes setup without opening the game. Unity and administrator access are not required.
+
+This is an installer-only refresh of the experimental 0.7.0 playtest; gameplay is unchanged. The older stable 0.2.1 release remains available below. See [installer details and verification](Installer/README.md).
+
+---
+
 # Tablefront v0.2.1 — Windows installer and reliable desktop launch
 
 ## Download and install

@@ -1,0 +1,56 @@
+{
+  "verifiedUtc": "2026-12-16T19:40:20.5864144Z",
+  "releaseTag": "v0.7.0-preview.2",
+  "gameVersion": "0.7.0",
+  "packagingOnly": true,
+  "compiler": "Inno Setup 7.1.1",
+  "installerFile": "Tablefront-Setup-v0.7.0.exe",
+  "installerBytes": 29782017,
+  "installerSHA256": "7273df4ccf8317ee6dc534423697b7d8d776e4fa96deca71470b2b672114ef8c",
+  "qaVariant": {
+    "scriptSHA256": "8dd0bd2279b14fedef4b232e0e6cb2fd0ef81c1b3cb28ba81c556d50ce6030b4",
+    "installerSHA256": "bdd6b928e73874d5660aafa455fd1404804ee42592fd97042b40464390e1325b",
+    "identity": "6D4E0A7C-990F-4CF5-91E0-CF3867643F6B",
+    "installLocation": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\6D4E0A7C-990F-4CF5-91E0-CF3867643F6B\\Custom install location",
+    "substitutions": [
+      "AppId",
+      "DefaultDirName",
+      "DefaultGroupName",
+      "desktop shortcut name"
+    ]
+  },
+  "cleanInstallExitCode": 0,
+  "cleanInstallMatchingPayloadFiles": 190,
+  "shortcutSuppressionPassed": true,
+  "reinstallExitCode": 0,
+  "reinstallMatchingPayloadFiles": 190,
+  "previousCustomDirectoryPreserved": true,
+  "shortcutsRestoredByDefault": true,
+  "shortcuts": [
+    {
+      "target": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\6D4E0A7C-990F-4CF5-91E0-CF3867643F6B\\Custom install location\\StartTablefront.exe",
+      "workingDirectory": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\6D4E0A7C-990F-4CF5-91E0-CF3867643F6B\\Custom install location",
+      "path": "C:\\Users\\aiand\\Desktop\\Tablefront Installer QA 6D4E0A7C.lnk"
+    },
+    {
+      "target": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\6D4E0A7C-990F-4CF5-91E0-CF3867643F6B\\Custom install location\\StartTablefront.exe",
+      "workingDirectory": "C:\\Users\\aiand\\AppData\\Local\\Codex\\InstallerQA\\6D4E0A7C-990F-4CF5-91E0-CF3867643F6B\\Custom install location",
+      "path": "C:\\Users\\aiand\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Tablefront Installer QA 6D4E0A7C\\Tablefront.lnk"
+    }
+  ],
+  "silentInstallsDidNotLaunchGame": true,
+  "uninstallExitCode": 0,
+  "qaPayloadShortcutsAndRegistrationRemoved": true,
+  "unrelatedFilePreserved": true,
+  "userInstallationVersionPreserved": "0.2.1",
+  "userDesktopShortcutPreserved": true,
+  "userGamePayloadPreserved": true,
+  "nativeWizardVisuallyVerified": false,
+  "nativeWizardInputVerified": false,
+  "nativeVerificationLimit": "Computer Use helper failed to start: invalid directory (os error 267). Ready, Play/Close layout and finish-button input were not visually or interactively tested.",
+  "gameplayRebuilt": false,
+  "trainingPerformed": false,
+  "installerScriptSHA256": "edc38806cc7d892685e7da25d26523ef223713f6dc01022bd7d0d4c2015c205a",
+  "windowsPEExecutableVerified": true,
+  "compilerWarnings": 0
+}
