@@ -1,11 +1,23 @@
 {
   "suite": "Tablefront preview package gate mock tests",
-  "completedUtc": "2026-12-16T21:21:29.2992642Z",
-  "passed": 72,
+  "completedUtc": "2026-12-16T21:42:29.0084576Z",
+  "passed": 75,
   "failed": 0,
   "tests": [
     {
       "name": "new preview remains private and uploads four exact byte-verified assets",
+      "passed": true
+    },
+    {
+      "name": "new private draft may become visible after delayed confirmation without another create",
+      "passed": true
+    },
+    {
+      "name": "draft confirmation timeout leaves one private draft without uploading or recreating",
+      "passed": true
+    },
+    {
+      "name": "main advancement during draft confirmation stops before any asset upload",
       "passed": true
     },
     {

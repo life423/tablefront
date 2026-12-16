@@ -103,7 +103,7 @@ jobs:
             'release-package-tests.json' = 1
             'reading-markdown-tests.json' = 1
             'preview-candidate-tests.json' = 81
-            'preview-package-gate-tests.json' = 72
+            'preview-package-gate-tests.json' = 75
             'automatic-preview-plan-tests.json' = 102
             'automatic-preview-install-tests.json' = 12
           }

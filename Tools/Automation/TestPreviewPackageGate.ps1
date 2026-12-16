@@ -74,6 +74,7 @@ function New-GateFixture {
         Validation=$validation;DownloadFile='validation.json';DownloadBytes=$null;FailPattern=$null
         CorruptUpload=$false;UnknownCommand=$null;AfterDownloadRun=$null
         Page2Draft=$false;ExtraListedReleases=@();ReleaseDetailOverride=$null
+        CreateCount=0;HiddenListReadsAfterCreate=0
     }
 }
 function Add-FixtureAsset($Fixture,[string]$Path,[string]$Name) {
@@ -147,6 +148,10 @@ function New-GateTransport($Fixture) {
                 }
                 '^repos/life423/tablefront/releases\?per_page=100&page=([1-9][0-9]*)$' {
                     $pageNumber=[int]$Matches[1]
+                    if ($Fixture.CreateCount -gt 0 -and $Fixture.HiddenListReadsAfterCreate -gt 0) {
+                        $Fixture.HiddenListReadsAfterCreate--
+                        return '[]'
+                    }
                     if ($Fixture.Page2Draft -and $pageNumber -eq 1) {
                         $padding=@(1..100 | ForEach-Object { [pscustomobject]@{id=(2000L+$_);tag_name=('other-preview-'+$_)} })
                         return ConvertTo-FixtureJson $padding
@@ -187,6 +192,7 @@ function New-GateTransport($Fixture) {
             Require ($Arguments -contains '--latest=false') 'A preview must never become Latest.'
             Require ((Get-ArgumentValue $Arguments '--target') -ceq $Fixture.SourceCommit) 'Draft must target the full source commit.'
             $Fixture.Release=New-FixtureRelease $Fixture
+            $Fixture.CreateCount++
             return $Fixture.Release.html_url
         }
         elseif ($Arguments[0] -ceq 'release' -and $Arguments[1] -ceq 'upload') {
@@ -269,6 +275,26 @@ try {
         $sum=Join-Path $fixture.Root '.preview-draft-assets-v0.8.0-preview.1/SHA256SUMS-v0.8.0.txt'
         Require ([IO.File]::ReadAllText($sum) -ceq ($fixture.InstallerHash+' *Tablefront-Setup-v0.8.0.exe'+"`r`n"))
         Require ($draft.InstallerSHA256 -ceq $fixture.InstallerHash)
+    }
+    Check 'new private draft may become visible after delayed confirmation without another create' {
+        $fixture=New-GateFixture; $arguments=Get-DraftArguments $fixture; $fixture.HiddenListReadsAfterCreate=2
+        $draft=New-PreviewDraft @arguments -DraftConfirmationTimeoutSeconds 30 -DraftPollSeconds 0
+        Require (-not $draft.ExistingPublic -and $fixture.Release.draft)
+        Require ($fixture.CreateCount -eq 1 -and $fixture.HiddenListReadsAfterCreate -eq 0)
+        Require ($fixture.Release.assets.Count -eq 4)
+    }
+    Check 'draft confirmation timeout leaves one private draft without uploading or recreating' {
+        $fixture=New-GateFixture; $arguments=Get-DraftArguments $fixture; $fixture.HiddenListReadsAfterCreate=2
+        Reject { New-PreviewDraft @arguments -DraftConfirmationTimeoutSeconds 0 -DraftPollSeconds 0 }
+        Require ($fixture.CreateCount -eq 1 -and $fixture.MutationCount -eq 1)
+        Require ($fixture.Release.draft -and $fixture.Release.assets.Count -eq 0)
+    }
+    Check 'main advancement during draft confirmation stops before any asset upload' {
+        $fixture=New-GateFixture; $arguments=Get-DraftArguments $fixture
+        $fixture.HiddenListReadsAfterCreate=2; $fixture.AdvanceMainAfter=1
+        Reject { New-PreviewDraft @arguments -DraftConfirmationTimeoutSeconds 30 -DraftPollSeconds 0 }
+        Require ($fixture.CreateCount -eq 1 -and $fixture.MutationCount -eq 1 -and $fixture.MainReads -eq 2)
+        Require ($fixture.Release.draft -and $fixture.Release.assets.Count -eq 0)
     }
     Check 'matching complete draft resume performs no asset mutation' {
         $fixture=New-GateFixture; $arguments=Get-DraftArguments $fixture

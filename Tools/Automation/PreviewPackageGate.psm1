@@ -167,7 +167,9 @@ function New-PreviewDraft {
         [Parameter(Mandatory)][string]$SourceRoot,[Parameter(Mandatory)][string]$SourceCommit,
         [Parameter(Mandatory)][string]$Version,[Parameter(Mandatory)][string]$ReleaseTag,
         [Parameter(Mandatory)][string]$InstallerPath,[Parameter(Mandatory)][string]$BuildReceiptPath,
-        [Parameter(Mandatory)][string]$PayloadManifestPath,[Parameter(Mandatory)][string]$NotesFile,[scriptblock]$GitHub
+        [Parameter(Mandatory)][string]$PayloadManifestPath,[Parameter(Mandatory)][string]$NotesFile,[scriptblock]$GitHub,
+        [ValidateRange(0,30)][int]$DraftConfirmationTimeoutSeconds=30,
+        [ValidateRange(0,5)][int]$DraftPollSeconds=2
     )
     $package=Get-PackageLocal $SourceRoot $SourceCommit $Version $ReleaseTag $InstallerPath $BuildReceiptPath $PayloadManifestPath $NotesFile
     $assets=@(Get-PackageAssets $package -Stage)
@@ -176,8 +178,26 @@ function New-PreviewDraft {
     if ($null -eq $release) {
         Assert-PackageTag $GitHub $ReleaseTag $SourceCommit $true
         $null=Invoke-PackageGh $GitHub @('release','create',$ReleaseTag,'--repo',$script:PackageRepository,'--target',$SourceCommit,'--title',"Tablefront $Version preview",'--notes-file',$package.NotesFile,'--draft','--prerelease','--latest=false')
-        $release=Get-PackageRelease $GitHub $ReleaseTag
-        if ($null -eq $release -or (Get-PackageField $release 'draft') -ne $true) { throw 'Preview draft creation was not confirmed.' }
+        # Creation can succeed before the authenticated release listing sees
+        # the draft. Re-read only; never create a second release to retry it.
+        $confirmation=[Diagnostics.Stopwatch]::StartNew()
+        do {
+            Assert-PackageMain $GitHub $SourceCommit
+            $release=Get-PackageRelease $GitHub $ReleaseTag
+            if ($null -ne $release) {
+                if ((Get-PackageField $release 'draft') -ne $true) { throw 'The newly created preview is not a private draft.' }
+                Assert-PackageRelease $release $package $assets $true
+                Assert-PackageMain $GitHub $SourceCommit
+                break
+            }
+            if ($confirmation.Elapsed.TotalSeconds -ge $DraftConfirmationTimeoutSeconds) {
+                throw 'Preview draft creation was not confirmed within its time bound. The draft was not recreated or published; inspect and resume its exact source and assets.'
+            }
+            if ($DraftPollSeconds -gt 0) {
+                $remaining=[Math]::Max(0,($DraftConfirmationTimeoutSeconds-$confirmation.Elapsed.TotalSeconds))
+                Start-Sleep -Milliseconds ([int][Math]::Min(($DraftPollSeconds*1000),($remaining*1000)))
+            }
+        } while ($true)
     }
     $draft=[bool](Get-PackageField $release 'draft')
     Assert-PackageRelease $release $package $assets $draft
