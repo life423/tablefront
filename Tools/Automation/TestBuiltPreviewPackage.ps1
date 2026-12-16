@@ -106,6 +106,25 @@ function Resolve-ManifestPath([string]$RelativePath) {
     Require ($RelativePath -notmatch '^unins\d+\.(exe|dat|msg)$') 'Installer-generated uninstall files cannot appear in the game payload manifest.'
     return Assert-OwnedPath (Join-Path $installRoot $RelativePath.Replace('/','\')) $installRoot
 }
+function Wait-OwnedUninstallCleanup([string]$Directory,[string]$TemporaryRoot,[string[]]$IdentityPaths,[int]$TimeoutMilliseconds=15000) {
+    $ownedDirectory=Assert-OwnedPath $Directory $TemporaryRoot
+    $clock=[Diagnostics.Stopwatch]::StartNew()
+    do {
+        $remainingIdentity=@($IdentityPaths|Where-Object {Test-Path -LiteralPath $_})
+        if (!(Test-Path -LiteralPath $ownedDirectory) -and $remainingIdentity.Count -eq 0) { break }
+        if ($clock.ElapsedMilliseconds -ge $TimeoutMilliseconds) { break }
+        Start-Sleep -Milliseconds 200
+    } while ($true)
+    $remainingIdentity=@($IdentityPaths|Where-Object {Test-Path -LiteralPath $_})
+    Require ($remainingIdentity.Count -eq 0) ('Uninstall left owned registration or shortcuts: '+($remainingIdentity -join ', '))
+    $remainingFiles=@()
+    if (Test-Path -LiteralPath $ownedDirectory) {
+        try { $remainingFiles=@(Get-ChildItem -LiteralPath $ownedDirectory -Recurse -File -Force -ErrorAction Stop) }
+        catch { if (Test-Path -LiteralPath $ownedDirectory) { throw } }
+    }
+    Require ($remainingFiles.Count -eq 0) ('Uninstall left owned payload files after the cleanup wait: '+(($remainingFiles|ForEach-Object FullName) -join ', '))
+    return @{waitedMilliseconds=$clock.ElapsedMilliseconds;rootRemoved=(!(Test-Path -LiteralPath $ownedDirectory));remainingPayloadFiles=$remainingFiles.Count}
+}
 
 try {
     Record-Check 'Exact checkout, current main and successful source validation' {
@@ -265,8 +284,9 @@ public static class TablefrontHostedShellLink {
             var key=new PropertyKey {format=new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3"),id=5};
             PropVariant value; ((IPropertyStore)instance).GetValue(ref key,out value);
             string appId;
-            try {appId=value.type==31 ? Marshal.PtrToStringUni(value.pointer) : null;} finally {PropVariantClear(ref value);}
-            return new[] {path.ToString(),directory.ToString(),arguments.ToString(),appId};
+            ushort variantType=value.type;
+            try {appId=value.type==31 ? Marshal.PtrToStringUni(value.pointer) : value.type==8 ? Marshal.PtrToStringBSTR(value.pointer) : null;} finally {PropVariantClear(ref value);}
+            return new[] {path.ToString(),directory.ToString(),arguments.ToString(),appId,variantType.ToString()};
         } finally {Marshal.FinalReleaseComObject(instance);}
     }
 }
@@ -274,8 +294,10 @@ public static class TablefrontHostedShellLink {
         $linkEvidence=@(foreach ($linkPath in @($desktopLink,$startMenuLink)) {
             Require (Test-Path -LiteralPath $linkPath -PathType Leaf) 'Expected launcher shortcut is missing.'
             $link=[TablefrontHostedShellLink]::Read($linkPath)
-            Require ($link[0] -ieq (Join-Path $installRoot 'StartTablefront.exe') -and $link[1].TrimEnd('\') -ieq $installRoot -and [string]::IsNullOrEmpty($link[2]) -and $link[3] -ceq 'LumenWorkshop.Tablefront') 'Shortcut target, working directory, arguments or AppUserModelID is incorrect.'
-            @{path=$linkPath;target=$link[0];workingDirectory=$link[1];appUserModelId=$link[3];verificationApi='IShellLinkW/IPropertyStore'}
+            $actual=@{path=$linkPath;target=$link[0];workingDirectory=$link[1];arguments=$link[2];appUserModelId=$link[3];appIdVariantType=$link[4]}
+            $expected=@{target=(Join-Path $installRoot 'StartTablefront.exe');workingDirectory=$installRoot;arguments='';appUserModelId='LumenWorkshop.Tablefront'}
+            Require ($link[0] -ieq $expected.target -and $link[1].TrimEnd('\') -ieq $installRoot -and [string]::IsNullOrEmpty($link[2]) -and $link[3] -ceq $expected.appUserModelId) ('Shortcut metadata mismatch. Actual: '+($actual|ConvertTo-Json -Compress)+' Expected: '+($expected|ConvertTo-Json -Compress))
+            @{path=$linkPath;target=$link[0];workingDirectory=$link[1];appUserModelId=$link[3];appIdVariantType=$link[4];verificationApi='IShellLinkW/IPropertyStore'}
         })
         return $linkEvidence
     }
@@ -310,8 +332,10 @@ finally {
                     }
                     $null=Invoke-IsolatedProcess $uninstaller @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/LOG='+(Join-Path $logRoot 'uninstall.log'))) 120 'uninstall'
                 }
-                foreach ($path in @($registrationPath,$enrollmentPath,$desktopLink,$startMenuLink)) { Require (!(Test-Path -LiteralPath $path)) ('Uninstall left owned registration or shortcut: '+$path) }
-                if (Test-Path -LiteralPath $installRoot) { Require (@(Get-ChildItem -LiteralPath $installRoot -Recurse -File -Force).Count -eq 0) 'Uninstall left owned payload files.' }
+                # Inno's launcher can exit before its temporary uninstaller has
+                # deleted unins000 and the directory. Require cleanup to finish;
+                # no payload files are excused or deleted by this verifier.
+                $cleanup=Wait-OwnedUninstallCleanup $installRoot $runnerRoot @($registrationPath,$enrollmentPath,$desktopLink,$startMenuLink)
             }
             $script:cleanupPassed=$true
             return @{identityWasOwned=$identityOwned;installationAttempted=$installationAttempted;cleanupPassed=$true}
