@@ -53,7 +53,7 @@ function Assert-BuildInputsClean([string]$Source,[string]$ExpectedCommit) {
         ':(top,exclude)Assets/Editor',':(top,exclude)Assets/Editor.meta')
     # Unity rewrites YAML with LF on Windows. Compare canonical Git content,
     # then check untracked inputs separately; status can report EOL-only dirt.
-    $changed=Invoke-Native git (@('-C',$Source,'diff','--name-only','HEAD','--')+$paths)
+    $changed=Invoke-Native git (@('-C',$Source,'-c','core.safecrlf=false','diff','--name-only','HEAD','--')+$paths)
     $untracked=Invoke-Native git (@('-C',$Source,'ls-files','--others','--exclude-standard','--')+$paths)
     $dirty=($changed+"`n"+$untracked).Trim()
     if ($dirty) { throw "Unity validation/build changed committed shipping inputs; no package can attest this source. Inspect the isolated checkout: $dirty" }

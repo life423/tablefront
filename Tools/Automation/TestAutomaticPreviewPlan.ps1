@@ -235,8 +235,11 @@ try {
     $null=Invoke-Native git @('-C',$buildSource,'add','Assets/data.txt')
     $null=Invoke-Native git @('-C',$buildSource,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','Committed build input')
     $buildCommit=Invoke-Native git @('-C',$buildSource,'rev-parse','HEAD')
+    $null=Invoke-Native git @('-C',$buildSource,'config','core.safecrlf','warn')
     Check 'actual build continuity allows canonical Git-equivalent Windows line endings' {
         Write-PlanFixture 'build-source/Assets/data.txt' "committed input`r`n"
+        Assert-BuildInputsClean $buildSource $buildCommit
+        Write-PlanFixture 'build-source/Assets/data.txt' "committed input`n"
         Assert-BuildInputsClean $buildSource $buildCommit
     }
     Check 'actual build continuity rejects changed committed game input' {
