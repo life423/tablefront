@@ -1,0 +1,296 @@
+{
+  "suite": "Tablefront preview package gate mock tests",
+  "completedUtc": "2026-12-16T21:21:29.2992642Z",
+  "passed": 72,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "new preview remains private and uploads four exact byte-verified assets",
+      "passed": true
+    },
+    {
+      "name": "matching complete draft resume performs no asset mutation",
+      "passed": true
+    },
+    {
+      "name": "authenticated page-two draft is found without recreating or changing it",
+      "passed": true
+    },
+    {
+      "name": "duplicate listed exact draft tags reject without remote mutation",
+      "passed": true
+    },
+    {
+      "name": "listed draft ID and release detail mismatch reject without remote mutation",
+      "passed": true
+    },
+    {
+      "name": "matching draft uploads only missing assets",
+      "passed": true
+    },
+    {
+      "name": "matching existing public preview resumes without mutation",
+      "passed": true
+    },
+    {
+      "name": "existing release wrong target_commitish rejects without mutation",
+      "passed": true
+    },
+    {
+      "name": "existing release wrong tag_name rejects without mutation",
+      "passed": true
+    },
+    {
+      "name": "existing release wrong prerelease rejects without mutation",
+      "passed": true
+    },
+    {
+      "name": "mismatching existing asset digest rejects without overwrite",
+      "passed": true
+    },
+    {
+      "name": "mismatching existing asset size rejects without overwrite",
+      "passed": true
+    },
+    {
+      "name": "mismatching existing asset state rejects without overwrite",
+      "passed": true
+    },
+    {
+      "name": "wrong existing tag commit rejects",
+      "passed": true
+    },
+    {
+      "name": "published preview without its matching tag rejects",
+      "passed": true
+    },
+    {
+      "name": "uploaded asset digest is checked before staging can succeed",
+      "passed": true
+    },
+    {
+      "name": "mismatching build receipt sourceCommit rejects before remote mutation",
+      "passed": true
+    },
+    {
+      "name": "mismatching build receipt version rejects before remote mutation",
+      "passed": true
+    },
+    {
+      "name": "mismatching build receipt channel rejects before remote mutation",
+      "passed": true
+    },
+    {
+      "name": "mismatching build receipt installerSHA256 rejects before remote mutation",
+      "passed": true
+    },
+    {
+      "name": "mismatching build receipt installerBytes rejects before remote mutation",
+      "passed": true
+    },
+    {
+      "name": "mismatching build receipt sourceInputsSHA256 rejects before remote mutation",
+      "passed": true
+    },
+    {
+      "name": "mismatching build receipt payloadManifestSHA256 rejects before remote mutation",
+      "passed": true
+    },
+    {
+      "name": "preexisting mismatching staging bytes are preserved and reject",
+      "passed": true
+    },
+    {
+      "name": "stable-style tag cannot stage a preview",
+      "passed": true
+    },
+    {
+      "name": "successful latest exact workflow run is reused without dispatch",
+      "passed": true
+    },
+    {
+      "name": "new dispatch binds exact source tag hashes scope and main",
+      "passed": true
+    },
+    {
+      "name": "validation dispatch rejects when main no longer matches source",
+      "passed": true
+    },
+    {
+      "name": "failed matching package validation needs explicit retry rather than new dispatch",
+      "passed": true
+    },
+    {
+      "name": "matching active package validation is reused without duplicate dispatch",
+      "passed": true
+    },
+    {
+      "name": "wait accepts only exact latest successful attempt and required job",
+      "passed": true
+    },
+    {
+      "name": "validation run wrong event cannot pass wait",
+      "passed": true
+    },
+    {
+      "name": "validation run wrong head_branch cannot pass wait",
+      "passed": true
+    },
+    {
+      "name": "validation run wrong head_sha cannot pass wait",
+      "passed": true
+    },
+    {
+      "name": "validation run wrong path cannot pass wait",
+      "passed": true
+    },
+    {
+      "name": "validation run wrong workflow_id cannot pass wait",
+      "passed": true
+    },
+    {
+      "name": "validation run wrong display_title cannot pass wait",
+      "passed": true
+    },
+    {
+      "name": "validation run wrong conclusion cannot pass wait",
+      "passed": true
+    },
+    {
+      "name": "fork validation source cannot pass wait",
+      "passed": true
+    },
+    {
+      "name": "wrong validation job name rejects",
+      "passed": true
+    },
+    {
+      "name": "wrong validation job run_id rejects",
+      "passed": true
+    },
+    {
+      "name": "wrong validation job run_attempt rejects",
+      "passed": true
+    },
+    {
+      "name": "wrong validation job head_sha rejects",
+      "passed": true
+    },
+    {
+      "name": "wrong validation job status rejects",
+      "passed": true
+    },
+    {
+      "name": "wrong validation job conclusion rejects",
+      "passed": true
+    },
+    {
+      "name": "old successful jobs cannot approve a newly started rerun",
+      "passed": true
+    },
+    {
+      "name": "newer failed matching run blocks old successful package validation",
+      "passed": true
+    },
+    {
+      "name": "source main advancement prevents validation approval",
+      "passed": true
+    },
+    {
+      "name": "main advancement after successful jobs is caught by final ref check",
+      "passed": true
+    },
+    {
+      "name": "receipt downloads exact run and attempt artifact into fresh destination",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong sourceCommit rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong version rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong channel rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong installerSHA256 rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong sourceInputsSHA256 rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong payloadManifestSHA256 rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong payloadManifestFileSHA256 rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong scope rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong ciRunId rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong ciRunAttempt rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong runId rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong runAttempt rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong passed rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong playableVerified rejects",
+      "passed": true
+    },
+    {
+      "name": "receipt wrong validationMode rejects",
+      "passed": true
+    },
+    {
+      "name": "artifact receipt larger than one MiB rejects",
+      "passed": true
+    },
+    {
+      "name": "artifact becomes unusable if a new successful attempt replaces it during download",
+      "passed": true
+    },
+    {
+      "name": "existing receipt destination is preserved and never downloaded over",
+      "passed": true
+    },
+    {
+      "name": "promotion requires matching receipt and rechecks exact package and hosted result",
+      "passed": true
+    },
+    {
+      "name": "invalid receipt never promotes draft",
+      "passed": true
+    },
+    {
+      "name": "malformed receipt never promotes draft or edits remote state",
+      "passed": true
+    },
+    {
+      "name": "changed remote installer bytes never promote draft",
+      "passed": true
+    }
+  ]
+}

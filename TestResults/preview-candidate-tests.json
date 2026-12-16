@@ -1,0 +1,332 @@
+{
+  "suite": "Tablefront automatic preview candidate tests",
+  "completedUtc": "2026-12-16T21:15:50.3873586Z",
+  "passed": 81,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "canonical current main latest successful push and exact attempt job are ready",
+      "passed": true
+    },
+    {
+      "name": "other repository and branch reject before transport",
+      "passed": true
+    },
+    {
+      "name": "repository redirect rejects",
+      "passed": true
+    },
+    {
+      "name": "invalid repository ID rejects",
+      "passed": true
+    },
+    {
+      "name": "noncanonical main ref rejects",
+      "passed": true
+    },
+    {
+      "name": "noncanonical main type rejects",
+      "passed": true
+    },
+    {
+      "name": "noncanonical main sha rejects",
+      "passed": true
+    },
+    {
+      "name": "invalid workflow path rejects",
+      "passed": true
+    },
+    {
+      "name": "invalid workflow state rejects",
+      "passed": true
+    },
+    {
+      "name": "invalid workflow id rejects",
+      "passed": true
+    },
+    {
+      "name": "no current main push run stays pending",
+      "passed": true
+    },
+    {
+      "name": "truncated run listing rejects",
+      "passed": true
+    },
+    {
+      "name": "transport errors remain not ready",
+      "passed": true
+    },
+    {
+      "name": "untrusted or unsuccessful run event rejects",
+      "passed": true
+    },
+    {
+      "name": "untrusted or unsuccessful run head_branch rejects",
+      "passed": true
+    },
+    {
+      "name": "untrusted or unsuccessful run head_sha rejects",
+      "passed": true
+    },
+    {
+      "name": "untrusted or unsuccessful run workflow_id rejects",
+      "passed": true
+    },
+    {
+      "name": "untrusted or unsuccessful run path rejects",
+      "passed": true
+    },
+    {
+      "name": "untrusted or unsuccessful run html_url rejects",
+      "passed": true
+    },
+    {
+      "name": "untrusted or unsuccessful run run_attempt rejects",
+      "passed": true
+    },
+    {
+      "name": "untrusted or unsuccessful run status rejects",
+      "passed": true
+    },
+    {
+      "name": "untrusted or unsuccessful run conclusion rejects",
+      "passed": true
+    },
+    {
+      "name": "fork head repository rejects",
+      "passed": true
+    },
+    {
+      "name": "mismatching canonical head repository ID rejects",
+      "passed": true
+    },
+    {
+      "name": "mismatching run repository rejects",
+      "passed": true
+    },
+    {
+      "name": "manual workflow dispatch cannot authorize preview",
+      "passed": true
+    },
+    {
+      "name": "newest failed push blocks an older successful run",
+      "passed": true
+    },
+    {
+      "name": "newest pending push blocks an older successful run regardless of array order",
+      "passed": true
+    },
+    {
+      "name": "current run newer attempt rejects successful stale list",
+      "passed": true
+    },
+    {
+      "name": "current run changed ID rejects successful stale list",
+      "passed": true
+    },
+    {
+      "name": "required job wrong name rejects",
+      "passed": true
+    },
+    {
+      "name": "required job wrong run_id rejects",
+      "passed": true
+    },
+    {
+      "name": "required job wrong run_attempt rejects",
+      "passed": true
+    },
+    {
+      "name": "required job wrong head_sha rejects",
+      "passed": true
+    },
+    {
+      "name": "required job wrong status rejects",
+      "passed": true
+    },
+    {
+      "name": "required job wrong conclusion rejects",
+      "passed": true
+    },
+    {
+      "name": "missing required job rejects",
+      "passed": true
+    },
+    {
+      "name": "duplicate required job rejects",
+      "passed": true
+    },
+    {
+      "name": "truncated jobs reject",
+      "passed": true
+    },
+    {
+      "name": "old successful attempt jobs cannot survive a rerun started during metadata reads",
+      "passed": true
+    },
+    {
+      "name": "same attempt status change after jobs rejects",
+      "passed": true
+    },
+    {
+      "name": "newer failed run appearing after job reads rejects",
+      "passed": true
+    },
+    {
+      "name": "main advancement during readiness reads rejects",
+      "passed": true
+    },
+    {
+      "name": "missing provenance field rejects",
+      "passed": true
+    },
+    {
+      "name": "fingerprint is deterministic 64-character lowercase SHA256",
+      "passed": true
+    },
+    {
+      "name": "same committed payload has no change",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Docs/Guide.md alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping README.md alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Updates/preview.json alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping TestResults/evidence.json alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping .github/workflows/validate-windows-release.yml alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Tools/Automation/PublishPreview.ps1 alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Tools/PublishWindowsUpdate.ps1 alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Tools/BuildLauncher.ps1 alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Tools/Updates/TestUpdateClient.ps1 alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Installer/BuildInstaller.ps1 alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping SimulationTests/Test.cs alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Training/train.py alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping AgentScripts/Verify.cs alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Assets/Editor/Inspect.cs alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Assets/Editor/Nested/Build.cs alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "nonshipping Assets/Editor.meta alone does not change payload",
+      "passed": true
+    },
+    {
+      "name": "shipping game input Assets/Scripts/Game.cs is gameplay",
+      "passed": true
+    },
+    {
+      "name": "shipping game input Assets/Resources/policy.bytes is gameplay",
+      "passed": true
+    },
+    {
+      "name": "shipping game input Packages/manifest.json is gameplay",
+      "passed": true
+    },
+    {
+      "name": "shipping game input ProjectSettings/ProjectVersion.txt is gameplay",
+      "passed": true
+    },
+    {
+      "name": "shipping game input Assets/EditorTools/Runtime.cs is gameplay",
+      "passed": true
+    },
+    {
+      "name": "shipping package input Tools/TablefrontBootstrap.cs is packaging",
+      "passed": true
+    },
+    {
+      "name": "shipping package input Tools/TablefrontLauncher.cs is packaging",
+      "passed": true
+    },
+    {
+      "name": "shipping package input Tools/Updates/UpdateClient.cs is packaging",
+      "passed": true
+    },
+    {
+      "name": "shipping package input Tools/Updates/UpdateEnvironment.cs is packaging",
+      "passed": true
+    },
+    {
+      "name": "shipping package input Tools/Updates/TablefrontUpdater.cs is packaging",
+      "passed": true
+    },
+    {
+      "name": "shipping package input Tools/Updates/PublicKey.xml is packaging",
+      "passed": true
+    },
+    {
+      "name": "shipping package input Installer/Tablefront.iss is packaging",
+      "passed": true
+    },
+    {
+      "name": "gameplay takes precedence when game and package inputs both change",
+      "passed": true
+    },
+    {
+      "name": "shipping rename with identical bytes changes fingerprint",
+      "passed": true
+    },
+    {
+      "name": "shipping deletion changes fingerprint",
+      "passed": true
+    },
+    {
+      "name": "shipping Git mode changes are included",
+      "passed": true
+    },
+    {
+      "name": "dirty and untracked files cannot alter committed fingerprint",
+      "passed": true
+    },
+    {
+      "name": "unknown commit rejects fingerprint",
+      "passed": true
+    },
+    {
+      "name": "nested directory is not accepted as repo root",
+      "passed": true
+    }
+  ]
+}

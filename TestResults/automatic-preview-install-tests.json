@@ -1,0 +1,59 @@
+{
+  "verifiedUtc": "2026-12-16T21:20:52.7861553+00:00",
+  "passed": 12,
+  "failed": 0,
+  "githubMutations": 0,
+  "nativeToolBuilds": 0,
+  "gameOrInstallerLaunches": 0,
+  "schedulersCreated": 0,
+  "checks": [
+    {
+      "name": "tooling-only main adopts the actual signed published preview baseline",
+      "passed": true
+    },
+    {
+      "name": "fixed controller files match source; configuration is preview-only and contains no key bytes",
+      "passed": true
+    },
+    {
+      "name": "repeat installation refuses to overwrite controller or state",
+      "passed": true
+    },
+    {
+      "name": "missing signing key is rejected before installation",
+      "passed": true
+    },
+    {
+      "name": "repository-contained controller installation is rejected",
+      "passed": true
+    },
+    {
+      "name": "missing compiler path is rejected without executing a tool",
+      "passed": true
+    },
+    {
+      "name": "missing controller module is rejected before baseline adoption",
+      "passed": true
+    },
+    {
+      "name": "tampered public asset metadata blocks baseline adoption",
+      "passed": true
+    },
+    {
+      "name": "dirty reviewed checkout is rejected before adoption",
+      "passed": true
+    },
+    {
+      "name": "non-main source branch is rejected before adoption",
+      "passed": true
+    },
+    {
+      "name": "unshipped gameplay is never adopted as an already published baseline",
+      "passed": true
+    },
+    {
+      "name": "stable channel is rejected by installed controller configuration guard",
+      "passed": true
+    }
+  ]
+}

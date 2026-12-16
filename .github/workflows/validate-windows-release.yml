@@ -32,7 +32,16 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           # Checked-in evidence belongs to earlier runs. Never upload it as this run's result.
-          foreach ($report in @('updater-client-tests.json', 'updater-integration-tests.json', 'release-package-tests.json', 'reading-markdown-tests.json')) {
+          foreach ($report in @(
+            'updater-client-tests.json',
+            'updater-integration-tests.json',
+            'release-package-tests.json',
+            'reading-markdown-tests.json',
+            'preview-candidate-tests.json',
+            'preview-package-gate-tests.json',
+            'automatic-preview-plan-tests.json',
+            'automatic-preview-install-tests.json'
+          )) {
             $path = Join-Path 'TestResults' $report
             if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
           }
@@ -40,7 +49,11 @@ jobs:
             'Tools/Updates/TestUpdateClient.ps1',
             'Tools/Updates/TestUpdaterIntegration.ps1',
             'Tools/TestReleasePackage.ps1',
-            'Tools/TestReadingMarkdown.ps1'
+            'Tools/TestReadingMarkdown.ps1',
+            'Tools/Automation/TestPreviewCandidate.ps1',
+            'Tools/Automation/TestPreviewPackageGate.ps1',
+            'Tools/Automation/TestAutomaticPreviewPlan.ps1',
+            'Tools/Automation/TestInstallAutomaticPreview.ps1'
           )
           foreach ($script in $requiredScripts) {
             if (!(Test-Path -LiteralPath $script -PathType Leaf)) { throw "Required validation script is missing: $script" }
@@ -64,6 +77,22 @@ jobs:
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: ./Tools/TestReadingMarkdown.ps1
 
+      - name: Validate preview candidate provenance and shipping inputs
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ./Tools/Automation/TestPreviewCandidate.ps1
+
+      - name: Validate draft package and publication gates with mocks
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ./Tools/Automation/TestPreviewPackageGate.ps1
+
+      - name: Validate automatic preview decisions and recovery plans
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ./Tools/Automation/TestAutomaticPreviewPlan.ps1
+
+      - name: Validate trusted controller installation safeguards
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ./Tools/Automation/TestInstallAutomaticPreview.ps1
+
       - name: Require all current reports to pass
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: |
@@ -73,6 +102,10 @@ jobs:
             'updater-integration-tests.json' = 12
             'release-package-tests.json' = 1
             'reading-markdown-tests.json' = 1
+            'preview-candidate-tests.json' = 81
+            'preview-package-gate-tests.json' = 72
+            'automatic-preview-plan-tests.json' = 102
+            'automatic-preview-install-tests.json' = 12
           }
           foreach ($name in $minimumChecks.Keys) {
             $path = Join-Path 'TestResults' $name
@@ -93,5 +126,9 @@ jobs:
             TestResults/updater-integration-tests.json
             TestResults/release-package-tests.json
             TestResults/reading-markdown-tests.json
+            TestResults/preview-candidate-tests.json
+            TestResults/preview-package-gate-tests.json
+            TestResults/automatic-preview-plan-tests.json
+            TestResults/automatic-preview-install-tests.json
           retention-days: 7
           if-no-files-found: error

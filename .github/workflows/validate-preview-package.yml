@@ -1,0 +1,109 @@
+name: Preview package validation
+run-name: Validate preview package - ${{ inputs.tag }} - ${{ inputs.installer_sha256 }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Exact draft preview release tag
+        required: true
+        type: string
+      version:
+        description: Numeric installer version
+        required: true
+        type: string
+      installer_sha256:
+        description: SHA-256 of the exact installer
+        required: true
+        type: string
+      source_commit:
+        description: Exact validated main source commit
+        required: true
+        type: string
+      source_inputs_sha256:
+        description: Release source-input fingerprint
+        required: true
+        type: string
+      payload_manifest_sha256:
+        description: SHA-256 of payload-manifest.json bytes
+        required: true
+        type: string
+      validation_scope:
+        description: Affected release behavior
+        required: true
+        type: choice
+        options:
+          - gameplay
+          - packaging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-package-validation-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate preview package
+    runs-on: windows-2022
+    timeout-minutes: 45
+    # GitHub hides draft releases from read-only job tokens. This short-lived
+    # token is used to read the draft; no release/tag/feed mutation runs here.
+    permissions:
+      contents: write
+      checks: read
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Require this main dispatch to match the package source
+        env:
+          PACKAGE_SOURCE: ${{ inputs.source_commit }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REPOSITORY -cne 'life423/tablefront' -or
+              $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or
+              $env:PACKAGE_SOURCE -cnotmatch '^[a-f0-9]{40}$' -or
+              $env:GITHUB_SHA -cne $env:PACKAGE_SOURCE) {
+            throw 'Dispatch the exact current main source; other repositories, branches and stale commits cannot validate a package.'
+          }
+
+      - name: Check out the exact trusted source without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.source_commit }}
+          persist-credentials: false
+
+      - name: Verify the actual draft installer and installed headless game
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_TAG: ${{ inputs.tag }}
+          PACKAGE_VERSION: ${{ inputs.version }}
+          PACKAGE_INSTALLER_SHA256: ${{ inputs.installer_sha256 }}
+          PACKAGE_SOURCE: ${{ inputs.source_commit }}
+          PACKAGE_SOURCE_INPUTS_SHA256: ${{ inputs.source_inputs_sha256 }}
+          PACKAGE_MANIFEST_SHA256: ${{ inputs.payload_manifest_sha256 }}
+          PACKAGE_SCOPE: ${{ inputs.validation_scope }}
+        run: |
+          ./Tools/Automation/TestBuiltPreviewPackage.ps1 `
+            -ReleaseTag $env:PACKAGE_TAG -Version $env:PACKAGE_VERSION `
+            -InstallerSHA256 $env:PACKAGE_INSTALLER_SHA256 `
+            -SourceCommit $env:PACKAGE_SOURCE `
+            -SourceInputsSHA256 $env:PACKAGE_SOURCE_INPUTS_SHA256 `
+            -PayloadManifestSHA256 $env:PACKAGE_MANIFEST_SHA256 `
+            -ValidationScope $env:PACKAGE_SCOPE
+
+      - name: Retain this attempt's package validation evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-package-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/TablefrontPackageValidation/validation.json
+            ${{ runner.temp }}/TablefrontPackageValidation/package-checks.json
+            ${{ runner.temp }}/TablefrontPackageValidation/benchmark.json
+            ${{ runner.temp }}/TablefrontPackageValidation/logs/
+          retention-days: 14
+          if-no-files-found: warn

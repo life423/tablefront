@@ -1,0 +1,416 @@
+{
+  "suite": "Tablefront automatic preview plan policy tests",
+  "completedUtc": "2026-12-16T21:20:46.8610176Z",
+  "passed": 102,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "canonical preview configuration is accepted without opening paths",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects schema=2",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects repository=other/tablefront",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects repository=life423/Tablefront",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects branch=feature/test",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects branch=Main",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects channel=stable",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects channel=Preview",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects relative workingRoot",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects missing workingRoot",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects relative privateKeyPath",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects missing privateKeyPath",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects relative unityCliPath",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects missing unityCliPath",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects relative compilerPath",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects missing compilerPath",
+      "passed": true
+    },
+    {
+      "name": "configuration rejects absent metadata",
+      "passed": true
+    },
+    {
+      "name": "ordinary preview advances its numeric patch",
+      "passed": true
+    },
+    {
+      "name": "patch increment does not roll over at an arbitrary decimal boundary",
+      "passed": true
+    },
+    {
+      "name": "four-part hotfix feed advances its revision",
+      "passed": true
+    },
+    {
+      "name": "new three-part version compares greater using updater numeric semantics",
+      "passed": true
+    },
+    {
+      "name": "new four-part version compares greater using updater numeric semantics",
+      "passed": true
+    },
+    {
+      "name": "abandoned draft versions reserve a greater patch before another preview is built",
+      "passed": true
+    },
+    {
+      "name": "abandoned four-part draft reserves a greater numeric revision",
+      "passed": true
+    },
+    {
+      "name": "numerically equivalent reserved versions preserve current three-part progression",
+      "passed": true
+    },
+    {
+      "name": "version refuses invalid or overflowing 0.7",
+      "passed": true
+    },
+    {
+      "name": "version refuses invalid or overflowing 0.7.1-preview.1",
+      "passed": true
+    },
+    {
+      "name": "version refuses invalid or overflowing v0.7.1",
+      "passed": true
+    },
+    {
+      "name": "version refuses invalid or overflowing 0.7.-1",
+      "passed": true
+    },
+    {
+      "name": "version refuses invalid or overflowing 0.7.1.2.3",
+      "passed": true
+    },
+    {
+      "name": "version refuses invalid or overflowing 0.7.2147483647",
+      "passed": true
+    },
+    {
+      "name": "version refuses invalid or overflowing 0.7.1.2147483647",
+      "passed": true
+    },
+    {
+      "name": "version refuses invalid or overflowing 0.7.999999999999999999",
+      "passed": true
+    },
+    {
+      "name": "unready None candidate waits without publication",
+      "passed": true
+    },
+    {
+      "name": "unready None candidate remains gated under explicit verification and retry",
+      "passed": true
+    },
+    {
+      "name": "unready Gameplay candidate waits without publication",
+      "passed": true
+    },
+    {
+      "name": "unready Gameplay candidate remains gated under explicit verification and retry",
+      "passed": true
+    },
+    {
+      "name": "unready Packaging candidate waits without publication",
+      "passed": true
+    },
+    {
+      "name": "unready Packaging candidate remains gated under explicit verification and retry",
+      "passed": true
+    },
+    {
+      "name": "documentation and feed-only candidate causes no download",
+      "passed": true
+    },
+    {
+      "name": "ready Gameplay candidate must validate its actual package",
+      "passed": true
+    },
+    {
+      "name": "failed Gameplay source is blocked on subsequent heartbeats",
+      "passed": true
+    },
+    {
+      "name": "explicit retry releases the block for Gameplay validation",
+      "passed": true
+    },
+    {
+      "name": "failure of another SHA does not block new Gameplay source",
+      "passed": true
+    },
+    {
+      "name": "ready Packaging candidate must validate its actual package",
+      "passed": true
+    },
+    {
+      "name": "failed Packaging source is blocked on subsequent heartbeats",
+      "passed": true
+    },
+    {
+      "name": "explicit retry releases the block for Packaging validation",
+      "passed": true
+    },
+    {
+      "name": "failure of another SHA does not block new Packaging source",
+      "passed": true
+    },
+    {
+      "name": "pipeline-only proof validates unchanged payload without allowing publication",
+      "passed": true
+    },
+    {
+      "name": "retry flag alone cannot turn an unchanged payload into a release",
+      "passed": true
+    },
+    {
+      "name": "pipeline-only mode cannot silently retry a failed source",
+      "passed": true
+    },
+    {
+      "name": "ready candidate rejects noncanonical commit []",
+      "passed": true
+    },
+    {
+      "name": "ready candidate rejects noncanonical commit [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]",
+      "passed": true
+    },
+    {
+      "name": "ready candidate rejects noncanonical commit [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+      "passed": true
+    },
+    {
+      "name": "ready candidate rejects noncanonical commit [refs/heads/main]",
+      "passed": true
+    },
+    {
+      "name": "unknown shipping classification fails closed",
+      "passed": true
+    },
+    {
+      "name": "no pending package has no recovery action",
+      "passed": true
+    },
+    {
+      "name": "same-source Built package resumes its immutable candidate",
+      "passed": true
+    },
+    {
+      "name": "same-source Draft package resumes its immutable candidate",
+      "passed": true
+    },
+    {
+      "name": "same-source Validating package resumes its immutable candidate",
+      "passed": true
+    },
+    {
+      "name": "same-source Validated package resumes its immutable candidate",
+      "passed": true
+    },
+    {
+      "name": "same-source Publishing package resumes its immutable candidate",
+      "passed": true
+    },
+    {
+      "name": "same-source Published package resumes its immutable candidate",
+      "passed": true
+    },
+    {
+      "name": "same-source FeedPublishing package resumes its immutable candidate",
+      "passed": true
+    },
+    {
+      "name": "interrupted build requires an explicit retry",
+      "passed": true
+    },
+    {
+      "name": "explicit build retry starts with fresh artifacts",
+      "passed": true
+    },
+    {
+      "name": "new source abandons private Building candidate without publishing it",
+      "passed": true
+    },
+    {
+      "name": "new source abandons private Built candidate without publishing it",
+      "passed": true
+    },
+    {
+      "name": "new source abandons private Draft candidate without publishing it",
+      "passed": true
+    },
+    {
+      "name": "new source abandons private Validating candidate without publishing it",
+      "passed": true
+    },
+    {
+      "name": "new source abandons private Validated candidate without publishing it",
+      "passed": true
+    },
+    {
+      "name": "new source preserves Publishing candidate for public reconciliation",
+      "passed": true
+    },
+    {
+      "name": "new source preserves Published candidate for public reconciliation",
+      "passed": true
+    },
+    {
+      "name": "new source preserves FeedPublishing candidate for public reconciliation",
+      "passed": true
+    },
+    {
+      "name": "publication intent survives an interrupted stage transition",
+      "passed": true
+    },
+    {
+      "name": "manual reconciliation requirement blocks same-source automatic resume",
+      "passed": true
+    },
+    {
+      "name": "explicit retry can resume inspected reconciliation state",
+      "passed": true
+    },
+    {
+      "name": "invalid pending state rejects [invalid/Built]",
+      "passed": true
+    },
+    {
+      "name": "invalid pending state rejects [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Unknown]",
+      "passed": true
+    },
+    {
+      "name": "pending recovery rejects a noncanonical current source",
+      "passed": true
+    },
+    {
+      "name": "matching verified public feed completes interrupted publication",
+      "passed": true
+    },
+    {
+      "name": "absent public feed cannot complete publication",
+      "passed": true
+    },
+    {
+      "name": "public feed schema mismatch cannot complete publication",
+      "passed": true
+    },
+    {
+      "name": "public feed application mismatch cannot complete publication",
+      "passed": true
+    },
+    {
+      "name": "public feed platform mismatch cannot complete publication",
+      "passed": true
+    },
+    {
+      "name": "public feed channel mismatch cannot complete publication",
+      "passed": true
+    },
+    {
+      "name": "public feed version mismatch cannot complete publication",
+      "passed": true
+    },
+    {
+      "name": "public feed sha256 mismatch cannot complete publication",
+      "passed": true
+    },
+    {
+      "name": "public feed size mismatch cannot complete publication",
+      "passed": true
+    },
+    {
+      "name": "public feed installerUrl mismatch cannot complete publication",
+      "passed": true
+    },
+    {
+      "name": "manifest includes every shipping runtime file and excludes root extras, backups and debug symbols",
+      "passed": true
+    },
+    {
+      "name": "manifest uses ordinal forward-slash paths, exact lengths and actual SHA256 bytes",
+      "passed": true
+    },
+    {
+      "name": "manifest canonical digest matches the release publisher build-receipt contract",
+      "passed": true
+    },
+    {
+      "name": "missing required launcher fails instead of emitting partial payload evidence",
+      "passed": true
+    },
+    {
+      "name": "actual build continuity allows canonical Git-equivalent Windows line endings",
+      "passed": true
+    },
+    {
+      "name": "actual build continuity rejects changed committed game input",
+      "passed": true
+    },
+    {
+      "name": "actual build continuity rejects untracked shipping input",
+      "passed": true
+    },
+    {
+      "name": "actual build continuity excludes Editor-only generated files",
+      "passed": true
+    },
+    {
+      "name": "actual build continuity rejects a different source commit",
+      "passed": true
+    },
+    {
+      "name": "actual controller recovers a completed remote feed with the full public-asset package contract",
+      "passed": true
+    },
+    {
+      "name": "actual controller leaves a mismatching remote feed pending",
+      "passed": true
+    },
+    {
+      "name": "actual controller cannot finalize recovery from an invalid package receipt",
+      "passed": true
+    }
+  ]
+}
