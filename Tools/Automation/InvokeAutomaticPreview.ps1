@@ -168,7 +168,8 @@ try {
         $state.pending=$pending; Save-State
         $validationSource=Join-Path $job 's'
         New-IsolatedClone $validationSource $commit
-        $pwsh=(Get-Command pwsh -CommandType Application).Source
+        $pwsh=Join-Path $PSHOME 'pwsh.exe'
+        if (!(Test-Path -LiteralPath $pwsh -PathType Leaf)) { throw 'The running PowerShell installation has no pwsh.exe.' }
         $simEvidence=@()
         foreach ($suite in @('Mechanics','Neural','Tactics','FrozenTactics','ExpandedSkirmish','BridgeMission','TacticalMission')) {
             $log=Join-Path $job ("simulation-$suite.log")
