@@ -1,6 +1,6 @@
 # Windows installer
 
-The visual preview uses **Tablefront-Setup-v0.4.0.exe**, a single Windows installer. It packages the [painted-tabletop graphics update](../Docs/PREMIUM_TABLETOP.md), StarCraft-style control groups, mouse-first commands and the six-task practice mode described in the [controls guide](../Docs/CONTROLS_TUTORIAL.md). It installs the complete x64 Unity player to `%LOCALAPPDATA%\Programs\Tablefront`, with desktop and Start menu shortcuts selected by default and an entry in Windows Installed apps. It needs no administrator access and never installs Unity or the .NET SDK.
+The current experimental playtest uses [**Tablefront-Setup-v0.7.0.exe**](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.1/Tablefront-Setup-v0.7.0.exe), a single Windows installer. It includes Bridge Gambit, order planning, positional combat, the four skirmish maps and the six-task tutorial. See the [0.7.0 release record](../Docs/RELEASE_v0.7.0.md). It installs the complete x64 Unity player to `%LOCALAPPDATA%\Programs\Tablefront`, with desktop and Start menu shortcuts selected by default and an entry in Windows Installed apps. It needs no administrator access and never installs Unity or the .NET SDK.
 
 Both shortcuts, and the optional **Play Tablefront** action on the finish page, launch **StartTablefront.exe**. Do not retarget them to `Tablefront.exe`: the launcher supplies the explicit Windows application identity required by the [startup fix](../Docs/STARTUP_FIX.md).
 
@@ -12,16 +12,18 @@ Use [Inno Setup 7](https://jrsoftware.org/inno-setup/downloads) or a compatible 
 
 ```powershell
 .\Tools\BuildLauncher.ps1 -BuildDirectory 'C:\Builds\Tablefront'
-.\Installer\BuildInstaller.ps1 -BuildDirectory 'C:\Builds\Tablefront' -OutputDirectory 'C:\Releases' -Version '0.4.0'
+.\Installer\BuildInstaller.ps1 -BuildDirectory 'C:\Builds\Tablefront' -OutputDirectory 'C:\Releases' -Version '0.7.0'
 ```
 
-The compiler is a developer tool only. Players need only the resulting setup EXE. The script requires every runtime folder and excludes Unity's backup directory, build provenance and debug symbols. `AppId` in `Tablefront.iss` must stay stable for future upgrades. Increase the version and rebuild the installer when the game changes. The default version is **0.4.0**, and the launcher startup fix is preserved.
+The compiler is a developer tool only. Players need only the resulting setup EXE. The script requires every runtime folder and excludes Unity's backup directory, build provenance and debug symbols. `AppId` in `Tablefront.iss` must stay stable for future upgrades. Increase the version and rebuild the installer when the game changes. The default version is **0.7.0**, and the launcher startup fix is preserved.
 
 ## Verification
 
+The [0.6.0 to 0.7.0 upgrade](../TestResults/maneuver-installer-verification.json) passed with all 190 payload hashes matching, correct per-user registration and launcher-based desktop/Start menu shortcuts. The [installed player initialized on the RTX 5070](../TestResults/maneuver-native-startup.json); native screen/input verification was unavailable. The historical records below describe their own versions.
+
 Historical 0.3.2 evidence has **208 passing checks**: [50 control-group](../TestResults/control-groups-runtime.txt), [59 updated tutorial/control](../TestResults/controls-tutorial-runtime.txt), [17 recovery](../TestResults/tutorial-target-recovery.txt), [57 mechanics](../TestResults/groups-mechanics.txt) and [25 tactical](../TestResults/groups-tactics.txt), including repeated target loss, destroyed-HQ recovery and target camera visibility. The [four-size layout matrix](../TestResults/groups-layout-matrix.json) records 16 captures with no reported TMP overflow. The [Windows player build](../TestResults/groups-build-report.json) succeeded with zero errors and warnings, reporting 107,330,060 bytes in 9.915 seconds. These checks do not establish installer packaging or native launch; fresh upgrade and native-launch evidence is recorded separately when available. The previous version's checks below are historical.
 
-### Current 0.4.0 upgrade
+### Historical 0.4.0 upgrade
 
 The [0.3.2 to 0.4.0 upgrade](../TestResults/premium-installer-verification.json) passed with all 190 payload hashes matching, correct per-user registration, and launcher-based desktop/Start menu shortcuts. Silent setup did not launch the game. The actual desktop icon then opened the installed player, whose scene initialized without runtime exceptions or shader errors. A read-only native screenshot at 2560×1440 showed the new art during tutorial task 3 of 6. No native gameplay input was sent. See [native startup](../TestResults/premium-native-startup.json).
 

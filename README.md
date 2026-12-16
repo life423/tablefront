@@ -1,5 +1,11 @@
 # Tablefront
 
+## [Download the Windows app (.exe)](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.1/Tablefront-Setup-v0.7.0.exe)
+
+Run **Tablefront-Setup-v0.7.0.exe**, choose **Install**, then open **Tablefront** from your desktop or Start menu. This is the current **0.7.0 experimental playtest**; Unity is not required.
+
+GitHub's **Code → Download ZIP** and **Source code (zip)** options download project files. To play, use the Windows installer above.
+
 A Windows tabletop RTS made in Unity. Command a miniature army in three-way skirmishes, or try Bridge Gambit against one opposing commander on a battlefield you can reshape.
 
 The **0.7.0 playtest** adds **order planning and positional combat** to Bridge Gambit: preview real routes and formations, queue waypoints with Shift, use cover from its protected side, and rotate the crossing to approach a flank. Holding ROTARY restores bridge commands for either army. [Download the Windows installer](https://github.com/life423/tablefront/releases/download/v0.7.0-preview.1/Tablefront-Setup-v0.7.0.exe) or read the [mission notes](Docs/RELEASE_v0.7.0.md). The four normal battlefields, five-unit skirmish roster, six-step tutorial and ten control groups remain included. Stable 0.2.1 remains available while these experiments receive human playtesting.
