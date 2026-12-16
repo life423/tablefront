@@ -35,7 +35,7 @@ Keep the durable signing key outside Git. This computer stores it at `%LOCALAPPD
   -NotesFile 'C:\Releases\notes.md'
 ```
 
-Use `stable` only for an intentionally approved stable release. Neither the signing key nor GitHub credentials ship to players. GitHub release notes should start with useful download information; GitHub already supplies the release title, so do not repeat it as a body H1.
+Use `stable` only for an intentionally approved stable release. Neither the signing key nor GitHub credentials ship to players. GitHub release notes should have one installer link, short install instructions and a few player-facing changes. GitHub already supplies the release title, so do not repeat it as a body H1. The publisher rejects repeated download links and requires the single link to match that release's installer. Keep verification, architecture and historical detail in linked documentation.
 
 ## Verification
 

@@ -18,7 +18,11 @@ try {
     $installer=Get-Item -LiteralPath $InstallerPath
     if($installer.Name -cne "Tablefront-Setup-v$Version.exe"){throw 'Installer filename does not match the release version.'}
     $notes=(Resolve-Path -LiteralPath $NotesFile).Path
-    if((Get-Content -LiteralPath $notes -Raw) -match '(?m)^#\s+'){throw 'GitHub supplies the release title. Remove H1 headings from the release notes body; use H2 subsections.'}
+    $notesText=Get-Content -LiteralPath $notes -Raw
+    if($notesText -match '(?m)^#\s+'){throw 'GitHub supplies the release title. Remove H1 headings from the release notes body; use H2 subsections.'}
+    $downloadLinks=[regex]::Matches($notesText,'https://github\.com/life423/tablefront/releases/download/[^\s)<>]+')
+    $expectedDownload="https://github.com/life423/tablefront/releases/download/$ReleaseTag/$($installer.Name)"
+    if($downloadLinks.Count -ne 1 -or $downloadLinks[0].Value -cne $expectedDownload){throw 'Release notes must contain exactly one download link, pointing to this release installer.'}
     if([string]::IsNullOrWhiteSpace($Title)){$Title="Tablefront $Version"}
     $private=(Resolve-Path -LiteralPath $PrivateKeyPath).Path
     # Fail before publication if the durable release key is unavailable or wrong.
