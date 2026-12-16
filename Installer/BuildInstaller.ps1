@@ -3,9 +3,14 @@ param(
     [Parameter(Mandatory=$true)][string]$OutputDirectory,
     [string]$CompilerPath,
     [ValidatePattern('^\d+\.\d+\.\d+(\.\d+)?$')][string]$Version='0.7.1',
-    [ValidateSet('preview','stable')][string]$Channel='preview'
+    [ValidateSet('preview','stable')][string]$Channel='preview',
+    [string]$PlayerBuildSource
 )
 $ErrorActionPreference='Stop'
+Import-Module (Join-Path $PSScriptRoot '..\Tools\ReleasePackage.psm1') -Force
+$repoRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$null=ConvertTo-ReleaseVersion $Version
+$source=Get-ReleaseSource $repoRoot
 $buildRoot=(Resolve-Path -LiteralPath $BuildDirectory).Path
 $required=@('StartTablefront.exe','TablefrontRuntime.exe','Tablefront.exe','UnityPlayer.dll','UnityCrashHandler64.exe',
     'dstorage.dll','dstoragecore.dll','D3D12','MonoBleedingEdge','Tablefront_Data')
@@ -34,8 +39,20 @@ $outputRoot=[IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $outputRoot -Force | Out-Null
 $metadata=[ordered]@{version=$Version;channel=$Channel}
 [IO.File]::WriteAllText((Join-Path $buildRoot 'TablefrontUpdate.json'),($metadata|ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
+$publicKeyPath=Join-Path $repoRoot 'Tools\Updates\PublicKey.xml'
+$publicKey=[IO.File]::ReadAllBytes($publicKeyPath)
+# Read embedded resource bytes without executing the runtime.
+if([Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes((Join-Path $buildRoot 'TablefrontRuntime.exe'))).IndexOf([Text.Encoding]::ASCII.GetString($publicKey),[StringComparison]::Ordinal) -lt 0){throw 'Rebuild the launcher: its pinned update key does not match the current release key.'}
+$payloadDigest=Get-ReleasePayloadDigest $buildRoot
+$installer=Join-Path $outputRoot "Tablefront-Setup-v$Version.exe"
+$receiptPath=$installer+'.release.json'
+if(Test-Path -LiteralPath $receiptPath){Remove-Item -LiteralPath $receiptPath -Force}
 & $CompilerPath "/DBuildDirectory=$buildRoot" "/DOutputDirectory=$outputRoot" "/DAppVersion=$Version" "/DUpdateChannel=$Channel" (Join-Path $PSScriptRoot 'Tablefront.iss')
 if($LASTEXITCODE -ne 0) { throw "Installer compiler exited $LASTEXITCODE" }
-$installer=Join-Path $outputRoot "Tablefront-Setup-v$Version.exe"
+if((Get-ReleaseSource $repoRoot).Digest -cne $source.Digest -or (Get-ReleasePayloadDigest $buildRoot) -cne $payloadDigest){throw 'Release source or payload changed while compiling; no build receipt was written.'}
+$item=Get-Item -LiteralPath $installer
+$receipt=[ordered]@{schema=1;application='tablefront';version=$Version;channel=$Channel;sourceCommit=$source.Commit;sourceInputsSHA256=$source.Digest;payloadManifestSHA256=$payloadDigest;publicKeySHA256=(Get-ReleaseSHA256 $publicKey);installerSHA256=(Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant();installerBytes=$item.Length;createdUtc=[DateTime]::UtcNow.ToString('o');declaredPlayerBuildSource=$PlayerBuildSource}
+[IO.File]::WriteAllText($receiptPath,($receipt|ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
 Get-Item -LiteralPath $installer | Select-Object FullName,Length
 Get-FileHash -LiteralPath $installer -Algorithm SHA256
+Get-Item -LiteralPath $receiptPath

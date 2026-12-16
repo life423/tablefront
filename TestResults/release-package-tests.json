@@ -1,0 +1,136 @@
+{
+    "suite":  "Tablefront release package preflight data tests",
+    "completedUtc":  "2026-12-16T20:38:08.6482113Z",
+    "passed":  32,
+    "failed":  0,
+    "tests":  [
+                  {
+                      "name":  "numeric versions normalize missing fourth component",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "invalid and overflowing versions reject",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "exact package receipts pass",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "changed build version rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "changed build channel rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "changed build installerSHA256 rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "changed build sourceInputsSHA256 rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "changed build publicKeySHA256 rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "changed build installerBytes rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "changed build sourceCommit rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "changed build payloadManifestSHA256 rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "empty and oversized installers reject",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "invalid validation passed rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "invalid validation playableVerified rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "invalid validation checks rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "invalid validation validatedUtc rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "invalid validation scope rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "validation predating package rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "stable requires explicit approval and human evidence",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "signed feed writes atomically and identical retry is a no-op",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "signed feed tamper and wrong channel reject",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "downgrades and same-version replacements reject without changing feed",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "exact source CI passes; wrong source failure and newer pending CI reject",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "untrusted check provider rejects",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "ready exact asset passes; draft channel and digest mismatch reject",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "docs-only later HEAD accepts matching source tree and exact CI",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "dirty relevant inputs reject",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "resume permits only the exact signed expected feed",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "first untracked channel feed is detected and can resume",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "unchanged tracked feed has no changes to commit",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "matching lightweight and peeled annotated tags permit exact release resume",
+                      "passed":  true
+                  },
+                  {
+                      "name":  "wrong lightweight or peeled source and missing tag reject resume",
+                      "passed":  true
+                  }
+              ]
+}

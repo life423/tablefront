@@ -22,18 +22,26 @@ Every changed installer needs a larger numeric version, including installer-only
 
 Keep the durable signing key outside Git. This computer stores it at `%LOCALAPPDATA%\Codex\Signing\Tablefront-Updates\private-key.xml`; only the public key is checked in at `Tools/Updates/PublicKey.xml`. Back up the private key securely before changing computers. Losing it requires a manual trust-key migration; do not generate a different key for a normal release.
 
-1. Build the Windows Unity player after gameplay changes. For packaging-only changes, use the verified existing player.
-2. Run `Tools/BuildLauncher.ps1 -BuildDirectory <player folder>`.
-3. Run `Installer/BuildInstaller.ps1 -BuildDirectory <player folder> -OutputDirectory <release folder> -Version 0.7.2 -Channel preview`. Pass `-CompilerPath` if needed. This writes matching installed-version metadata and packages the complete player.
-4. Run the appropriate tests below and verify the installer. Commit and push the reviewed source on `main`.
-5. Run the publisher, which uploads the installer/checksum, verifies GitHub's artifact digest, signs the channel feed, and commits/pushes that feed only after the release exists:
+1. Commit and push the reviewed source on `main`. Wait for **Validate Windows release** to pass on that source commit. Relevant build inputs must be clean, including untracked files.
+2. Build the Windows Unity player after gameplay changes. For packaging-only changes, use a verified existing player. Record its declared reference with `-PlayerBuildSource` when packaging; this is not a reproducible-build attestation.
+3. Run `Tools/BuildLauncher.ps1 -BuildDirectory <player folder>`.
+4. Run `Installer/BuildInstaller.ps1 -BuildDirectory <player folder> -OutputDirectory <release folder> -Version 0.7.2 -Channel preview`. Pass `-CompilerPath` if needed. This writes matching metadata and an adjacent `Tablefront-Setup-v0.7.2.exe.release.json` receipt binding the artifact, payload, source inputs and key.
+5. Verify the exact installer and affected playable behavior. Create a validation receipt with the matching version, channel, installer hash and source-input fingerprint, current UTC validation time, explicit scope and real evidence references. Commit any repository evidence; documentation/evidence-only advancement is permitted when the relevant input fingerprint still matches the build's source.
+6. Run the publisher. Package, source, key, version progression, tag and CI checks happen before any release upload. The signed feed is written only after the public asset matches:
 
 ```powershell
 .\Tools\PublishWindowsUpdate.ps1 `
   -InstallerPath 'C:\Releases\Tablefront-Setup-v0.7.2.exe' `
   -Version 0.7.2 -Channel preview -ReleaseTag v0.7.2-preview.1 `
-  -NotesFile 'C:\Releases\notes.md'
+  -NotesFile 'C:\Releases\notes.md' `
+  -ValidationReceiptPath 'C:\Releases\validation.json'
 ```
+
+The build sidecar is required; `-BuildReceiptPath` can select it explicitly. The validation receipt has `schema:1`, `application:"tablefront"`, `version`, `channel`, `installerSHA256`, `sourceInputsSHA256`, `validatedUtc`, `scope` (`gameplay` or `packaging`), and nonempty `checks` references. Its `passed` and `playableVerified` booleans must be true based on actual verification. Stable also requires `stableApproved:true` and nonempty `playtestNotes`. A successful hosted tooling check alone does not establish playable or stable readiness.
+
+Use `-Resume` only for an existing release whose tag, channel and exact assets match. Identical signed feeds are left byte-for-byte unchanged. If a feed commit exists locally but was not pushed, inspect its feed-only diff and reconcile `main` before recovery; never reset unrelated work or force-push. See the [release policy](RELEASE_POLICY.md) for timing and hotfix rules.
+
+The existing 0.7.1 release predates these build receipts. Its public asset/feed hashes were independently verified; do not invent a receipt or republish its numeric version to retrofit the new process. The stronger gates apply to future packages.
 
 Use `stable` only for an intentionally approved stable release. Neither the signing key nor GitHub credentials ship to players. GitHub release notes should have one installer link, short install instructions and a few player-facing changes. GitHub already supplies the release title, so do not repeat it as a body H1. The publisher rejects repeated download links and requires the single link to match that release's installer. Keep verification, architecture and historical detail in linked documentation.
 

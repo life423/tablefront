@@ -1,0 +1,209 @@
+{
+  "suite": "Tablefront reading Markdown",
+  "completedUtc": "2026-12-16T20:35:44.9589284Z",
+  "passed": 40,
+  "failed": 0,
+  "tests": [
+    {
+      "document": "README.md",
+      "name": "document exists",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "one document title",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "one clear Windows installer download",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "local link Docs/Images/premium-battle-1280.png",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "local link Docs/GAME_GUIDE.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "local link RELEASE_NOTES.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "local link Docs/GAME_GUIDE.md#edit-or-train",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "local link Training/README.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "local link Installer/README.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "local link Docs/RELEASE_POLICY.md",
+      "passed": true
+    },
+    {
+      "document": "README.md",
+      "name": "local link Docs/PRODUCT_DIRECTION.md",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "document exists",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "one document title",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "one clear Windows installer download",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "local link Docs/RELEASE_v0.7.1.md",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "local link Docs/RELEASE_v0.7.0.md",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "local link Docs/RELEASE_v0.6.0.md",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "local link Docs/RELEASE_v0.5.0.md",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "local link Docs/RELEASE_v0.4.1.md",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "local link Docs/RELEASE_v0.4.0.md",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "local link Docs/RELEASE_v0.3.2.md",
+      "passed": true
+    },
+    {
+      "document": "RELEASE_NOTES.md",
+      "name": "local link Docs/STARTUP_FIX.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "document exists",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "one document title",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "one clear Windows installer download",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link ../README.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link EXPANDED_SKIRMISH_RULES.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link Images/maneuver-formation-1280.png",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link TACTICAL_CONTROLS.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link TACTICAL_RULES.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link CONTROLS_TUTORIAL.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link ../Training/README.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link ../Training/unity-trained/evaluation.json",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link EXPANDED_SKIRMISH_RULES.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link VALIDATION.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link ART_DIRECTION.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link PREMIUM_TABLETOP.md",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link ../TestResults/expanded-native-benchmark.json",
+      "passed": true
+    },
+    {
+      "document": "Docs/GAME_GUIDE.md",
+      "name": "local link ../Training/README.md",
+      "passed": true
+    },
+    {
+      "document": "README.md / RELEASE_NOTES.md / Docs/GAME_GUIDE.md",
+      "name": "download links agree",
+      "passed": true
+    }
+  ],
+  "scope": "Document H1s, inline relative file links and Markdown heading anchors, plus matching installer downloads. External URLs are not fetched; reference-style links and HTML anchors are not checked."
+}

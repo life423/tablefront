@@ -46,4 +46,4 @@ This is a Windows PC playtest. The AI uses trained neural policies during play; 
 
 ## Development
 
-Open the source project in Unity **6000.6.10f1**. See the [project setup](Docs/GAME_GUIDE.md#edit-or-train), [training guide](Training/README.md), [installer and publishing guide](Installer/README.md), and [product direction](Docs/PRODUCT_DIRECTION.md).
+Open the source project in Unity **6000.6.10f1**. See the [project setup](Docs/GAME_GUIDE.md#edit-or-train), [training guide](Training/README.md), [installer and publishing guide](Installer/README.md), [release policy](Docs/RELEASE_POLICY.md), and [product direction](Docs/PRODUCT_DIRECTION.md).

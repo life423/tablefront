@@ -1,0 +1,97 @@
+name: Windows release validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-release-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Windows release
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Prepare fresh validation reports
+        id: prepare
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # Checked-in evidence belongs to earlier runs. Never upload it as this run's result.
+          foreach ($report in @('updater-client-tests.json', 'updater-integration-tests.json', 'release-package-tests.json', 'reading-markdown-tests.json')) {
+            $path = Join-Path 'TestResults' $report
+            if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
+          }
+          $requiredScripts = @(
+            'Tools/Updates/TestUpdateClient.ps1',
+            'Tools/Updates/TestUpdaterIntegration.ps1',
+            'Tools/TestReleasePackage.ps1',
+            'Tools/TestReadingMarkdown.ps1'
+          )
+          foreach ($script in $requiredScripts) {
+            if (!(Test-Path -LiteralPath $script -PathType Leaf)) { throw "Required validation script is missing: $script" }
+          }
+
+      # These tests use ephemeral test keys and isolated, inert game/setup fixtures.
+      # No Unity build, visible bootstrap test, installed game or release publisher runs.
+      - name: Validate signed update client
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ./Tools/Updates/TestUpdateClient.ps1
+
+      - name: Validate isolated updater worker
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ./Tools/Updates/TestUpdaterIntegration.ps1
+
+      - name: Validate release package safeguards
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ./Tools/TestReleasePackage.ps1
+
+      - name: Validate reading Markdown
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ./Tools/TestReadingMarkdown.ps1
+
+      - name: Require all current reports to pass
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $minimumChecks = @{
+            'updater-client-tests.json' = 27
+            'updater-integration-tests.json' = 12
+            'release-package-tests.json' = 1
+            'reading-markdown-tests.json' = 1
+          }
+          foreach ($name in $minimumChecks.Keys) {
+            $path = Join-Path 'TestResults' $name
+            if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Validation did not produce $path" }
+            $report = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+            if ($null -eq $report.failed -or $report.failed -ne 0 -or $report.passed -lt $minimumChecks[$name]) {
+              throw "Validation report did not pass the expected checks: $path"
+            }
+          }
+
+      - name: Retain this run's validation reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-release-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            TestResults/updater-client-tests.json
+            TestResults/updater-integration-tests.json
+            TestResults/release-package-tests.json
+            TestResults/reading-markdown-tests.json
+          retention-days: 7
+          if-no-files-found: error
